@@ -152,7 +152,7 @@ jobs:
             done
             echo
             if [[ -s "$ordner/fehler.txt" ]]; then
-              echo "**Ein Kernel ist nicht hochgekommen.** Das macht den Laauf rot."
+              echo "**Ein Kernel ist nicht hochgekommen.** Das macht den Lauf rot."
             elif [[ -s "$ordner/warnung.txt" ]]; then
               echo "**Warnung:** der Kernel laeuft, aber der Start ist nicht fertig."
             else
@@ -167,7 +167,7 @@ jobs:
           set +e
           bash os/scripts/bericht.sh 2>&1 | tail -25
           echo "--- Kennzahlen aus dem Bericht ---"
-          grep -E 'Trockenlauf|^\| Tests|unittest' os/pruefungen/BERICH.md 2>/dev/null | head -10
+          grep -E 'Trockenlauf|^\| Tests|unittest' os/pruefungen/BERICHT.md 2>/dev/null | head -10
 
       - name: ISO-Kennzahlen vorbereiten
         run: |
