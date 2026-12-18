@@ -1,0 +1,16 @@
+Stand: 18. Dezember 2026
+Version: 1.15.0 (Lucavis Browser)
+
+Portable Exe: release/Lucavis-Browser-1.15.0-portable.exe
+Groesse: 110356711 Bytes
+SHA-256: c4e0c7b689a1e6204c8c93c82547ca01b017ef5784b7c37540f0be26bbef7641
+SHA-256-Datei: release/Lucavis-Browser-1.15.0-portable.exe.sha256
+
+app.asar: release/win-unpacked/resources/app.asar
+Groesse: 887080 Bytes
+SHA-256: c8869fdcfde8d4fdcfb5ca921179e348292ff6c2e4545d28b4fd636968f05f64
+diff -r src gegen entpacktes asar: 0 Zeilen
+asar/package.json: name nova-browser, productName Lucavis Browser, version 1.15.0, author LuciusLucarnus, license MIT
+Build-Ziel: electron-builder --win portable (Linux, x64), Exit 0
+Portable-Exe enthaelt app-64.7z (NSIS); darin resources/app.asar mit SHA-256 c8869fdcfde8d4fdcfb5ca921179e348292ff6c2e4545d28b4fd636968f05f64 (identisch zu release/win-unpacked/resources/app.asar).
+Electron-Start in der Build-Umgebung: nicht moeglich (GTK/NSS/X11-Bibliotheken fehlen, kein Display); Windows-Start nicht geprueft.

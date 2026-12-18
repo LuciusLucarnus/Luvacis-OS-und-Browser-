@@ -1,0 +1,26 @@
+# Nova – lokale Sperrliste für Erwachsenenseiten
+# Nur Domains. Eine Domain deckt auch ihre Subdomains ab.
+# Keine Cloud, keine Abfrage, keine Telemetrie.
+
+pornhub.com
+xvideos.com
+xnxx.com
+xhamster.com
+redtube.com
+youporn.com
+spankbang.com
+eporner.com
+brazzers.com
+onlyfans.com
+chaturbate.com
+stripchat.com
+cam4.com
+livejasmin.com
+hqporner.com
+txxx.com
+beeg.com
+tnaflix.com
+motherless.com
+porn.com
+sex.com
+adultfriendfinder.com

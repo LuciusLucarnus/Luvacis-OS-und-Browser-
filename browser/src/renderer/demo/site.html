@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Küstenwache Magazin</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #16202b;
+        --ink-soft: #4d5b6a;
+        --line: #dfe5ec;
+        --paper: #ffffff;
+        --paper-2: #f5f7fa;
+        --accent: #0f6f6c;
+        --accent-soft: #e3f3f1;
+        --sand: #f0e6d6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        font-size: 17px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      header.site {
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 14px 26px;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .brand .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(140deg, #0f6f6c, #2aa39b);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+      }
+      nav.main {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+        color: var(--ink-soft);
+        flex: 1 1 auto;
+      }
+      nav.main a {
+        text-decoration: none;
+        padding: 5px 0;
+        border-bottom: 2px solid transparent;
+      }
+      nav.main a.active {
+        color: var(--ink);
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      .subscribe {
+        font-size: 13px;
+        background: var(--ink);
+        color: #fff;
+        border: 0;
+        border-radius: 99px;
+        padding: 9px 16px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .layout {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 36px 26px 80px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 56px;
+      }
+      .kicker {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-size: clamp(30px, 4.4vw, 46px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+      }
+      .standfirst {
+        font-size: 20px;
+        line-height: 1.55;
+        color: var(--ink-soft);
+        margin: 0 0 24px;
+        max-width: 46ch;
+      }
+      .byline {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 13px;
+        color: var(--ink-soft);
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 26px;
+      }
+      figure.hero {
+        margin: 0 0 30px;
+      }
+      figure.hero .image {
+        height: 320px;
+        border-radius: 4px;
+        background: linear-gradient(170deg, #b8ccd6 0%, #7d9aa8 40%, #3f6070 75%, #1f3540 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      figure.hero .image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(60% 50% at 30% 20%, rgba(255, 255, 255, 0.55), transparent 70%),
+          repeating-linear-gradient(175deg, rgba(255, 255, 255, 0.16) 0 2px, transparent 2px 9px);
+      }
+      figcaption {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 8px;
+      }
+      article p {
+        margin: 0 0 20px;
+      }
+      article h2 {
+        font-size: 26px;
+        letter-spacing: -0.01em;
+        margin: 38px 0 16px;
+      }
+      blockquote {
+        margin: 32px 0;
+        padding: 6px 0 6px 22px;
+        border-left: 3px solid var(--accent);
+        font-size: 22px;
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      blockquote footer {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 12px;
+        color: var(--ink-soft);
+        margin-top: 10px;
+      }
+      ul.checklist {
+        margin: 0 0 22px;
+        padding-left: 20px;
+      }
+      ul.checklist li {
+        margin-bottom: 8px;
+      }
+      aside .card {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 22px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+      }
+      aside h3 {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin: 0 0 12px;
+      }
+      aside ol {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      aside ol li {
+        margin-bottom: 11px;
+      }
+      aside ol a {
+        text-decoration: none;
+      }
+      aside ol a:hover {
+        text-decoration: underline;
+      }
+      .newsletter input {
+        width: 100%;
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 0 11px;
+        font: inherit;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .newsletter button {
+        width: 100%;
+        height: 38px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--accent);
+        color: #fff;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      footer.site {
+        border-top: 1px solid var(--line);
+        padding: 26px;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 12px;
+        color: var(--ink-soft);
+        text-align: center;
+      }
+
+      /* ---------- Szene: App (Notizen) ---------- */
+      body[data-scene='app'] {
+        background: #f5f6f9;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 15px;
+      }
+      body[data-scene='app'] header.site,
+      body[data-scene='app'] footer.site {
+        display: none;
+      }
+      .app-shell {
+        display: grid;
+        grid-template-columns: 228px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      .app-side {
+        background: #101827;
+        color: #dbe4f3;
+        padding: 20px 16px;
+      }
+      .app-side .brand {
+        color: #fff;
+        font-size: 15px;
+        margin-bottom: 22px;
+      }
+      .app-side nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 13.5px;
+      }
+      .app-side nav a {
+        text-decoration: none;
+        padding: 9px 10px;
+        border-radius: 8px;
+        color: #9fb0c9;
+      }
+      .app-side nav a.active {
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+        font-weight: 600;
+      }
+      .app-main {
+        padding: 28px 34px 60px;
+        max-width: 940px;
+      }
+      .app-main h1 {
+        font-size: 27px;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      .app-main .sub {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 26px;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+      .stat {
+        background: #fff;
+        border: 1px solid #e6eaf1;
+        border-radius: 11px;
+        padding: 16px 18px;
+      }
+      .stat .n {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .stat .l {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .note-list {
+        background: #fff;
+        border: 1px solid #e6eaf1;
+        border-radius: 11px;
+        overflow: hidden;
+      }
+      .note-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid #eef1f6;
+      }
+      .note-row:last-child {
+        border-bottom: 0;
+      }
+      .note-row .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #22c55e;
+        flex: 0 0 auto;
+      }
+      .note-row .title {
+        flex: 1 1 auto;
+        font-size: 14px;
+      }
+      .note-row .tag {
+        font-size: 11px;
+        background: #eef2ff;
+        color: #4f46e5;
+        border-radius: 99px;
+        padding: 3px 9px;
+      }
+      .note-row time {
+        font-size: 12px;
+        color: #94a3b8;
+      }
+
+      /* ---------- Szene: Shop ---------- */
+      body[data-scene='shop'] {
+        background: #fbf9f6;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 15px;
+      }
+      body[data-scene='shop'] .layout {
+        display: block;
+        padding-top: 28px;
+      }
+      .shop-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 26px;
+      }
+      .shop-head h1 {
+        margin: 0;
+        font-size: 34px;
+        letter-spacing: -0.02em;
+      }
+      .shop-head p {
+        margin: 4px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+        max-width: 44ch;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 20px;
+      }
+      .product {
+        background: #fff;
+        border: 1px solid #ebe4da;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .product .pic {
+        height: 170px;
+        background: var(--sand);
+        position: relative;
+      }
+      .product:nth-child(2) .pic {
+        background: linear-gradient(150deg, #d8e2e8, #a9bdc7);
+      }
+      .product:nth-child(3) .pic {
+        background: linear-gradient(150deg, #e6d9c5, #c9b28d);
+      }
+      .product:nth-child(4) .pic {
+        background: linear-gradient(150deg, #d9d2e9, #b4a7cf);
+      }
+      .product .info {
+        padding: 14px 16px 16px;
+      }
+      .product .name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .product .desc {
+        color: #6b7280;
+        font-size: 13px;
+        margin: 3px 0 10px;
+      }
+      .product .price {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .product .buy {
+        margin-top: 10px;
+        width: 100%;
+        height: 34px;
+        border: 0;
+        border-radius: 8px;
+        background: #16202b;
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .scene-app,
+      .scene-shop {
+        display: none;
+      }
+      body[data-scene='app'] .scene-app,
+      body[data-scene='shop'] .scene-shop {
+        display: block;
+      }
+      body[data-scene='app'] .scene-article,
+      body[data-scene='shop'] .scene-article {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 34px;
+        }
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+        .app-side {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-scene="magazin">
+    <header class="site">
+      <div class="topbar">
+        <a class="brand" href="#"><span class="mark">K</span>Küstenwache</a>
+        <nav class="main">
+          <a href="#" class="active">Magazin</a>
+          <a href="#">Reportagen</a>
+          <a href="#">Werkstatt</a>
+          <a href="#">Rezepte</a>
+          <a href="#">Karten</a>
+        </nav>
+        <button class="subscribe">Abo</button>
+      </div>
+    </header>
+
+    <!-- Szene: App -->
+    <div class="app-shell scene-app">
+      <div class="app-side">
+        <div class="brand"><span class="mark" style="width:22px;height:22px;font-size:11px;border-radius:6px">N</span> Lucavis Notizen</div>
+        <nav>
+          <a href="#" class="active">Übersicht</a>
+          <a href="#">Alle Notizen</a>
+          <a href="#">Projekte</a>
+          <a href="#">Archiv</a>
+          <a href="#">Einstellungen</a>
+        </nav>
+      </div>
+      <div class="app-main">
+        <h1>Guten Tag</h1>
+        <div class="sub">3 Notizen wurden diese Woche bearbeitet · zuletzt gespeichert um 09:41</div>
+        <div class="stat-row">
+          <div class="stat"><div class="n">24</div><div class="l">Notizen gesamt</div></div>
+          <div class="stat"><div class="n">6</div><div class="l">Projekte</div></div>
+          <div class="stat"><div class="n">2</div><div class="l">Geteilt</div></div>
+        </div>
+        <div class="note-list">
+          <div class="note-row"><span class="dot"></span><span class="title">Werkstatt aufräumen – Werkzeugwand</span><span class="tag">Hobby</span><time>heute</time></div>
+          <div class="note-row"><span class="dot" style="background:#f59e0b"></span><span class="title">Reader-Modus: Artikel kürzen</span><span class="tag">Arbeit</span><time>gestern</time></div>
+          <div class="note-row"><span class="dot" style="background:#6366f1"></span><span class="title">Fischsuppe mit Dill</span><span class="tag">Küche</span><time>vor 3 Tagen</time></div>
+          <div class="note-row"><span class="dot" style="background:#94a3b8"></span><span class="title">Ideen für den Herbst</span><span class="tag">Archiv</span><time>vor 2 Wochen</time></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Szene: Shop -->
+    <div class="scene-shop">
+      <div class="layout">
+        <div class="shop-head">
+          <div>
+            <h1>Herbstkollektion</h1>
+            <p>Handgemacht an der Küste: Wolle, Holz und Leinen, so wie es die Werkstatt seit 1987 macht.</p>
+          </div>
+          <div style="font-size:14px;color:#6b7280">14 Artikel</div>
+        </div>
+        <div class="products">
+          <div class="product">
+            <div class="pic"></div>
+            <div class="info">
+              <div class="name">Nordsee-Pullover</div>
+              <div class="desc">Grober Strick, ungefärbte Wolle</div>
+              <div class="price">98 €</div>
+              <button class="buy">In den Warenkorb</button>
+            </div>
+          </div>
+          <div class="product">
+            <div class="pic"></div>
+            <div class="info">
+              <div class="name">Segelleinen-Tasche</div>
+              <div class="desc">Aus alten Segeln, jedes Stück anders</div>
+              <div class="price">64 €</div>
+              <button class="buy">In den Warenkorb</button>
+            </div>
+          </div>
+          <div class="product">
+            <div class="pic"></div>
+            <div class="info">
+              <div class="name">Eichenbrett</div>
+              <div class="desc">Massiv, geölt, 45 × 30 cm</div>
+              <div class="price">42 €</div>
+              <button class="buy">In den Warenkorb</button>
+            </div>
+          </div>
+          <div class="product">
+            <div class="pic"></div>
+            <div class="info">
+              <div class="name">Decke aus Lamswolle</div>
+              <div class="desc">Gewebt in der Werkstatt vor Ort</div>
+              <div class="price">148 €</div>
+              <button class="buy">In den Warenkorb</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Szene: Artikel -->
+    <div class="layout scene-article">
+      <main>
+        <div class="kicker">Reportage · Nordseeküste</div>
+        <h1>Nordsee im Herbst: Wenn der Wind die Farben mitbringt</h1>
+        <p class="standfirst">
+          Zwischen Oktober und November zeigt sich die Küste von ihrer stillen Seite. Wer früh aufsteht, sieht Licht, das es
+          nur hier gibt – und Menschen, die längst wissen, wann man besser drinnen bleibt.
+        </p>
+        <div class="byline">
+          <span>Von <strong>Imke Tjaden</strong></span>
+          <span>7. Dezember 2026</span>
+          <span>6 Min. Lesezeit</span>
+        </div>
+
+        <figure class="hero">
+          <div class="image"></div>
+          <figcaption>Morgens um halb acht: Der Priel bei Dorum liegt still, nur die Möwen sind schon wach.</figcaption>
+        </figure>
+
+        <article>
+          <p>
+            Der Herbst an der Nordsee beginnt nicht mit einem Datum, sondern mit einer Temperatur. Wenn das Wasser noch
+            vierzehn Grad hat und die Luft nur acht, dann liegt dieser Dunst über dem Deich, der alles weichzeichnet und
+            sogar die Strommasten romantisch aussehen lässt.
+          </p>
+          <p>
+            Autos sind um diese Zeit wenige unterwegs. Ein Hund, ein Fahrrad, ein Traktor, der die letzte Mahd einholt. Die
+            Touristen sind zurück in den Städten, die Strandkörbe stehen leer und in Reih und Glied, und zum ersten Mal seit
+            Monaten gehört der Strand wieder denen, die hier wohnen.
+          </p>
+          <blockquote>
+            „Im Herbst siehst du das Meer, wie es wirklich ist – ohne alles, was im Sommer dazu erfunden wird.“
+            <footer>Hinrich, 63, Wattführer aus Dorum</footer>
+          </blockquote>
+          <h2>Was man mitnehmen sollte</h2>
+          <p>
+            Die Nachtfröste kündigen sich an, und wer den Sonnenaufgang sehen will, braucht eine halbe Stunde mehr Zeit als im
+            Juli. Dafür wird man mit einem Licht belohnt, das die Farben der Salzwiesen fast unwirklich leuchten lässt.
+          </p>
+          <ul class="checklist">
+            <li>Zwei Paar Socken, mindestens. Der kalte Sand kommt durch alles durch.</li>
+            <li>Eine Thermoskanne, die wirklich dicht hält.</li>
+            <li>Ein Fernglas – die Zugvögel machen gerade Station.</li>
+            <li>Handschuhe, auch wenn die Sonne noch warm wirkt.</li>
+          </ul>
+          <h2>Wo es wirklich still ist</h2>
+          <p>
+            Wer die Ruhe sucht, sollte nicht zum großen Strand gehen. Ein paar Kilometer weiter, hinter dem alten Siel, gibt es
+            einen Pfad, der in keinem Reiseführer steht. Er führt an drei Höfen vorbei, dann an einem Stück Watt, das bei
+            Niedrigwasser begehbar ist, und endet an einer Bank, die jemand vor Jahren dort hingestellt hat.
+          </p>
+          <p>
+            Von hier aus sieht man den Horizont auf der einen und das Land auf der anderen Seite. Und wenn der Wind nachlässt,
+            hört man das Wasser arbeiten: das leise Ziehen, das Klacken der Steine, das Knarzen eines Bootes, das längst nicht
+            mehr fährt.
+          </p>
+          <p>
+            Am Ende bleibt ein Satz, den man hier oft hört: Man muss nicht ans Ende der Welt fahren, um es zu finden. Es
+            reicht, im Herbst nach Norden zu fahren und eine Jacke dabei zu haben.
+          </p>
+        </article>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3>Meistgelesen</h3>
+          <ol>
+            <li><a href="#">Der Priel bei Dorum: eine kleine Karte</a></li>
+            <li><a href="#">Wattwanderung – was Anfänger falsch machen</a></li>
+            <li><a href="#">Fischsuppe mit Dill, drei Varianten</a></li>
+            <li><a href="#">Werkstatt: Holz richtig lagern</a></li>
+          </ol>
+        </div>
+        <div class="card newsletter">
+          <h3>Küstenpost</h3>
+          <p style="font-size: 13.5px; color: #4d5b6a; margin: 0 0 12px">
+            Einmal pro Woche eine Reportage, keine Werbung.
+          </p>
+          <input type="email" placeholder="E-Mail-Adresse" />
+          <button>Anmelden</button>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site">© 2026 Küstenwache Magazin · Beispieldaten für die Lucavis-Vorschau</footer>
+
+    <script>
+      const scene = new URLSearchParams(location.search).get('scene') || 'magazin'
+      document.body.dataset.scene = ['magazin', 'app', 'shop'].includes(scene) ? scene : 'magazin'
+      if (scene === 'app') document.title = 'Übersicht – Lucavis Notizen'
+      if (scene === 'shop') document.title = 'Herbstkollektion – Werkstatt'
+    </script>
+  </body>
+</html>

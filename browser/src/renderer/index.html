@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-accent="violet">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https: http:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lucavis Browser</title>
+    <link rel="stylesheet" href="css/app.css?v=1.15.0" />
+    <link rel="stylesheet" href="css/extra.css?v=1.15.0" />
+    <link rel="stylesheet" href="css/snapshots.css?v=1.15.0" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Oberfläche: Tab-Leiste, Adresszeile, Lesezeichenleiste -->
+      <header class="topbar" id="topbar">
+        <div class="titlebar">
+          <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="Seitenleiste (Strg+Umschalt+E)" aria-label="Seitenleiste">
+            <span class="icon" data-icon="panel"></span>
+          </button>
+          <div class="tabstrip" id="tabstrip" role="tablist" aria-label="Tabs"></div>
+          <button class="newtab-btn" id="newTab" title="Neuer Tab (Strg+T)" aria-label="Neuer Tab">
+            <span class="icon" data-icon="plus"></span>
+          </button>
+          <div class="titlebar-drag" id="dragRegion"></div>
+          <div class="window-controls" id="windowControls">
+            <button class="win-btn" data-win="minimize" title="Minimieren" aria-label="Minimieren">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2" /></svg>
+            </button>
+            <button class="win-btn" data-win="maximize" title="Maximieren" aria-label="Maximieren">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><rect x="2.4" y="2.4" width="7.2" height="7.2" rx="1" stroke="currentColor" stroke-width="1.2" fill="none" /></svg>
+            </button>
+            <button class="win-btn win-btn-close" data-win="close" title="Schließen" aria-label="Schließen">
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="nav-group">
+            <button class="icon-btn" id="btnBack" title="Zurück (Alt+←)" aria-label="Zurück" disabled>
+              <span class="icon" data-icon="back"></span>
+            </button>
+            <button class="icon-btn" id="btnForward" title="Vorwärts (Alt+→)" aria-label="Vorwärts" disabled>
+              <span class="icon" data-icon="forward"></span>
+            </button>
+            <button class="icon-btn" id="btnReload" title="Neu laden (Strg+R)" aria-label="Neu laden">
+              <span class="icon" data-icon="reload"></span>
+            </button>
+          </div>
+
+          <div class="omnibox" id="omnibox">
+            <button class="shield-chip" id="shieldBtn" title="Lucavis Schutz">
+              <span class="icon" data-icon="shield"></span>
+              <span class="shield-count" id="shieldCount">0</span>
+            </button>
+            <div class="omni-field">
+              <span class="omni-lock" id="omniLock"><span class="icon" data-icon="lock"></span></span>
+              <input
+                id="omniInput"
+                class="omni-input"
+                type="text"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                placeholder="Adresse eingeben oder suchen"
+                aria-label="Adresszeile"
+              />
+            </div>
+            <div class="omni-status" id="statusPill" hidden></div>
+            <div class="omni-actions">
+              <button class="icon-btn small" id="zoomBadge" title="Zoom zurücksetzen" hidden>100 %</button>
+              <button class="icon-btn small" id="readerBtn" title="Reader-Modus (F9)" aria-label="Reader">
+                <span class="icon" data-icon="reader"></span>
+              </button>
+              <button class="icon-btn small" id="splitBtn" title="Splitscreen" aria-label="Splitscreen">
+                <span class="icon" data-icon="split"></span>
+              </button>
+              <button class="icon-btn small" id="starBtn" title="Lesezeichen (Strg+D)" aria-label="Lesezeichen">
+                <span class="icon" data-icon="star"></span>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="detach-zone"
+            id="detachZone"
+            hidden
+            title="Tab hierher ziehen, um ihn aus seiner Gruppe zu lösen"
+          >
+            Aus Gruppe lösen
+          </div>
+          <div class="tool-group">
+            <button class="icon-btn panic-btn" id="panicBtn" title="Panik: alle Tabs schließen (Alt+Umschalt+X)" aria-label="Panik: alle Tabs schließen">
+              <span class="icon" data-icon="panic"></span>
+            </button>
+            <button class="icon-btn" id="btnPalette" title="Befehlspalette (Strg+Umschalt+K)" aria-label="Befehlspalette">
+              <span class="icon" data-icon="palette"></span>
+            </button>
+            <button class="icon-btn" id="btnDownloads" title="Downloads (Strg+J)" aria-label="Downloads">
+              <span class="icon" data-icon="download"></span>
+              <span class="dot" id="downloadDot" hidden></span>
+            </button>
+            <button class="icon-btn" id="btnMenu" title="Menü" aria-label="Menü">
+              <span class="icon" data-icon="menu"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bookmarkbar" id="bookmarkBar" hidden></div>
+        <div class="findbar" id="findbar" hidden>
+          <span class="icon findbar-icon" data-icon="search"></span>
+          <input id="findInput" class="find-input" type="text" placeholder="Auf dieser Seite suchen" spellcheck="false" />
+          <span class="find-count" id="findCount">0/0</span>
+          <button class="icon-btn small" id="findPrev" title="Vorheriger Treffer (Strg+Umschalt+G)" aria-label="Vorheriger Treffer">
+            <span class="icon" data-icon="back" data-rotate="90"></span>
+          </button>
+          <button class="icon-btn small" id="findNext" title="Nächster Treffer (Strg+G)" aria-label="Nächster Treffer">
+            <span class="icon" data-icon="forward" data-rotate="90"></span>
+          </button>
+          <button class="icon-btn small" id="findClose" title="Schließen (Esc)" aria-label="Suchen beenden">
+            <span class="icon" data-icon="close"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace" id="workspace">
+        <aside class="sidebar" id="sidebar" hidden>
+          <div class="sidebar-nav" id="sidebarNav"></div>
+          <div class="sidebar-head">
+            <span class="sidebar-title" id="sidebarTitle">Tabs</span>
+            <div class="sidebar-head-actions">
+              <button class="icon-btn small" id="sidebarClose" title="Seitenleiste schließen" aria-label="Seitenleiste schließen">
+                <span class="icon" data-icon="close"></span>
+              </button>
+            </div>
+          </div>
+          <div class="sidebar-body" id="sidebarBody"></div>
+          <div class="panel-slot" id="panelSlot" hidden></div>
+        </aside>
+
+        <main class="content" id="content">
+          <div class="page-slot" id="pageSlot">
+            <div class="pane-bar" id="mainPaneBar" hidden title="Klick: Tastatur und Adresszeile wirken auf diese Ansicht">
+              <span class="pane-dot"></span>
+              <span class="pane-name">Hauptansicht</span>
+              <span class="pane-title" id="mainPaneTitle"></span>
+            </div>
+            <section class="newtab" id="newtab" hidden></section>
+          </div>
+          <div class="split-divider" id="splitDivider" hidden title="Ziehen: Breite ändern · Doppelklick: Mitte"></div>
+          <div class="split-slot" id="splitSlot" hidden>
+            <div class="split-label" id="splitLabel" title="Klick: Tastatur und Adresszeile wirken auf diese Ansicht">
+              <span class="pane-dot"></span>
+              <span id="splitTitle">Splitscreen</span>
+              <span class="pane-focus" id="splitFocus">Fokus hier</span>
+              <button class="icon-btn small" id="splitClose" title="Splitscreen beenden (Strg+Umschalt+S)" aria-label="Splitscreen beenden">
+                <span class="icon" data-icon="close"></span>
+              </button>
+            </div>
+            <div class="split-empty" id="splitEmpty" hidden>
+              <strong>Neuer Tab im Splitscreen</strong>
+              <span>Adresse oben eingeben – oder mit Strg+T einen weiteren Tab öffnen.</span>
+            </div>
+          </div>
+          <div class="search-surface" id="searchSurface" hidden></div>
+        </main>
+      </div>
+
+      <section class="ambient" id="ambient" hidden aria-label="Ambient-Modus">
+        <div class="ambient-scene" aria-hidden="true">
+          <span class="ambient-blob blob-one"></span>
+          <span class="ambient-blob blob-two"></span>
+          <span class="ambient-blob blob-three"></span>
+        </div>
+        <div class="ambient-center">
+          <div class="ambient-clock" id="ambientClock">--:--</div>
+          <div class="ambient-date" id="ambientDate"></div>
+          <p class="ambient-hint" id="ambientHint">Esc beendet · Mausbewegung nach 4 s</p>
+        </div>
+        <div class="ambient-controls">
+          <label class="ambient-check">
+            <input type="checkbox" id="ambientMotion" />
+            Bewegungsarm
+          </label>
+          <label class="ambient-select">
+            Klang
+            <select id="ambientSound">
+              <option value="off">Aus</option>
+              <option value="rain">Regen</option>
+              <option value="night">Nacht</option>
+              <option value="fire">Kamin</option>
+            </select>
+          </label>
+          <label class="ambient-range">
+            Leise
+            <input id="ambientVolume" type="range" min="0" max="1" step="0.05" />
+          </label>
+          <button class="ambient-close" id="ambientClose" title="Ambient-Modus beenden (Esc)">Beenden</button>
+        </div>
+      </section>
+
+      <div class="omni-suggestions" id="suggestions" hidden></div>
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+
+    <script type="module" src="js/app.js?v=1.15.0"></script>
+  </body>
+</html>

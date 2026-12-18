@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vorschau – externe Seite</title>
+    <style>
+      /* Nur für den Vorschau-Modus: sagt ehrlich, dass hier keine echte Website lädt. */
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 48px 28px;
+        background:
+          radial-gradient(700px 340px at 18% -10%, rgba(91, 70, 214, 0.09), transparent 70%),
+          #f7f8fc;
+        color: #141824;
+        font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card { width: min(620px, 100%); }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #6b7488;
+        margin-bottom: 22px;
+      }
+      .mark span {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+        background: linear-gradient(145deg, #5b46d6, #14b8a6);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        margin: 0 0 12px;
+      }
+      p { margin: 0 0 10px; color: #4b5468; max-width: 52ch; }
+      .url {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 22px 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+        color: #2a3140;
+        overflow-wrap: anywhere;
+      }
+      .url svg { flex: 0 0 auto; color: #0f9d6a; }
+      .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+      button {
+        font: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 9px 14px;
+        border-radius: 9px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: #fff;
+        color: #141824;
+        cursor: pointer;
+      }
+      button:hover { background: #f0f1f7; }
+      button.primary {
+        background: #5b46d6;
+        border-color: transparent;
+        color: #fff;
+      }
+      button.primary:hover { filter: brightness(1.07); background: #5b46d6; }
+      .note {
+        margin-top: 26px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+        font-size: 12px;
+        color: #7c8598;
+      }
+      kbd {
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 5px;
+        border-radius: 5px;
+        border: 1px solid rgba(15, 23, 42, 0.14);
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="mark"><span>N</span> Lucavis · Vorschau</div>
+      <h1>Diese Seite gibt es nur im echten Browser.</h1>
+      <p>
+        In der Desktop-App öffnet Lucavis Browser jede Adresse in einem echten Chromium-Tab – mit Login, Video,
+        Web-App und allem, was dazugehört. Diese Vorschau zeigt nur die Oberfläche mit Beispieldaten.
+      </p>
+      <div class="url" id="url">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="4" y="10" width="16" height="10" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </svg>
+        <span id="target">unbekannte Adresse</span>
+      </div>
+      <div class="actions">
+        <button class="primary" data-go="https://kuestenwache.example/magazin/nordsee-im-herbst">Magazin ansehen</button>
+        <button data-go="https://notizen.example/uebersicht">Notizen-App</button>
+        <button data-go="https://werkstatt.example/kollektion/herbst">Werkstatt-Shop</button>
+      </div>
+      <div class="note">
+        Tipp: In der Desktop-App mit <kbd>Strg</kbd> + <kbd>L</kbd> in die Adresszeile springen und die
+        Adresse eingeben – oder einen Link auf der Seite anklicken.
+      </div>
+    </main>
+    <script>
+      const url = new URLSearchParams(location.search).get('url')
+      if (url) {
+        document.getElementById('target').textContent = url
+        document.title = `${url} – Vorschau`
+      }
+      for (const button of document.querySelectorAll('[data-go]')) {
+        button.addEventListener('click', () => {
+          const target = button.dataset.go
+          try {
+            parent.nova.invoke('nav.go', { input: target })
+          } catch {
+            location.href = 'site.html'
+          }
+        })
+      }
+    </script>
+  </body>
+</html>

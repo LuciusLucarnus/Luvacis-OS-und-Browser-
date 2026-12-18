@@ -1,0 +1,1220 @@
+/* Ergänzungen zur Grunddatei – werden mit ihr geladen. */
+
+.private-pill,
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  margin: 0 4px 0 2px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex: 0 0 auto;
+  -webkit-app-region: no-drag;
+}
+
+.demo-pill {
+  background: var(--surface-2);
+  color: var(--text-3);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+
+/* Vorschau: die "Website" liegt als iframe im Seitenbereich. */
+.demo-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ffffff;
+  z-index: 1;
+}
+
+/* Vollbild einer Website: Oberfläche ausblenden. */
+body.chrome-hidden .topbar,
+body.chrome-hidden .sidebar {
+  display: none !important;
+}
+
+body.chrome-hidden .workspace {
+  padding: 0;
+}
+
+/* Web-Panel: kleine Leiste über der eingebetteten Seite. */
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 8px 8px 8px;
+}
+
+.panel-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 7px;
+  font-size: 11px;
+  color: var(--text-2);
+  outline: none;
+}
+
+.panel-url:focus {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--text);
+}
+
+/* Splitscreen */
+.content.split .page-slot {
+  flex: 0 0 calc(var(--split-ratio, 50%) - 3px);
+  min-width: 150px;
+}
+
+.content.split .split-slot {
+  flex: 1 1 auto;
+  min-width: 150px;
+}
+
+.split-divider {
+  flex: 0 0 6px;
+  cursor: col-resize;
+  background: var(--line);
+  position: relative;
+  z-index: 3;
+  touch-action: none;
+}
+
+.split-divider[hidden] {
+  display: none;
+}
+
+.split-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.split-divider:hover,
+body.resizing-split .split-divider {
+  background: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+
+body.resizing-split {
+  cursor: col-resize;
+  user-select: none;
+}
+
+.pane-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: var(--chrome-2);
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+  font-size: 11.5px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.pane-bar[hidden] {
+  display: none;
+}
+
+.pane-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex: 0 0 auto;
+}
+
+.content.focus-split .pane-bar .pane-dot,
+.content.focus-main .split-label .pane-dot {
+  background: var(--line-strong);
+}
+
+.content.focus-main .pane-bar .pane-dot,
+.content.focus-split .split-label .pane-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pane-name {
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+}
+
+.pane-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pane-focus {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--text-3);
+  opacity: 0;
+}
+
+.content.focus-main .pane-focus {
+  opacity: 1;
+}
+
+.content.split #newtab {
+  inset: 32px 0 0;
+}
+
+.content.split .split-label {
+  cursor: pointer;
+}
+
+/* Schlafende Tabs */
+.tab-sleep {
+  display: inline-flex;
+  color: var(--text-3);
+  opacity: 0.75;
+  flex: 0 0 auto;
+}
+
+.tab.suspended .tab-sleep {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.tab.suspended {
+  opacity: 0.82;
+}
+
+/* Arbeitsbereiche in der Seitenleiste */
+.workspace-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+.workspace-switch-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.workspace-switch-head .grow {
+  flex: 1 1 auto;
+}
+
+.workspace-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  padding: 7px 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+
+.workspace-row:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.workspace-row.is-active {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--text);
+}
+
+.workspace-row .ws-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-row .ws-count {
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.workspace-row .ws-del {
+  opacity: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.workspace-row:hover .ws-del,
+.workspace-row.is-active .ws-del {
+  opacity: 1;
+}
+
+.workspace-row .ws-del:hover {
+  color: var(--danger, #ef4444);
+}
+
+.workspace-rename {
+  width: 100%;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 6px;
+  outline: none;
+}
+
+/* Die Titelzeile des Splitscreens gehört der Oberfläche – die Seite beginnt darunter. */
+.split-label {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  padding: 0 6px 0 12px;
+  align-items: center;
+  gap: 8px;
+  background: var(--chrome-2);
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+}
+
+.split-label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.split-slot .demo-frame {
+  top: 32px;
+  height: calc(100% - 32px);
+}
+
+.split-empty {
+  position: absolute;
+  inset: 32px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-3);
+  background: var(--bg);
+  font-size: 12px;
+}
+
+.split-empty[hidden] {
+  display: none;
+}
+
+.split-empty strong {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* Kleinigkeiten */
+body.ready .app {
+  animation: appear 180ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Kompakte Pillen in der Titelzeile (privat / Vorschau). */
+.private-pill,
+.demo-pill {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.omni-input.is-internal::placeholder {
+  color: var(--text-3);
+}
+
+/* Kopierverlauf: kleine Bildvorschau, Text bleibt einzeilig. */
+.clipboard-thumb {
+  width: 54px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  flex: 0 0 auto;
+}
+.clipboard-type {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+  flex: 0 0 auto;
+}
+.clipboard-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clipboard-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.nav-tab svg,
+.icon-btn svg,
+.link-btn svg {
+  pointer-events: none;
+}
+
+.panel-slot iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Lesezeichen-Karte: Aktionen erst beim Überfahren zeigen, außer die fixierten */
+.bookmark-card .icon-btn.tiny {
+  opacity: 0;
+}
+
+.bookmark-card:hover .icon-btn.tiny {
+  opacity: 1;
+}
+
+/* Feine Trennlinie unter der Tab-Leiste */
+.titlebar {
+  border-bottom: 1px solid transparent;
+}
+
+/* Toasts gibt es nicht – Status erscheint in der Adresszeile. */
+.status-note {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* ---------------------------------------------------------------- Tab-Gruppen */
+
+.tab-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--group, var(--accent)) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--group, var(--accent)) 34%, transparent);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: default;
+  -webkit-app-region: no-drag;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+.tab-group:hover {
+  background: color-mix(in srgb, var(--group, var(--accent)) 20%, transparent);
+  color: var(--text);
+}
+.tab-group-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  opacity: 0.8;
+  transition: transform var(--speed) var(--ease);
+}
+.tab-group.is-collapsed .tab-group-chevron {
+  transform: rotate(-90deg);
+}
+.tab-group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--group, var(--accent));
+}
+.tab-group-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-group-count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--group, var(--accent)) 26%, transparent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.tab-group.drop-into {
+  background: color-mix(in srgb, var(--group, var(--accent)) 34%, transparent);
+  border-color: var(--group, var(--accent));
+  color: var(--text);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--group, var(--accent)) 28%, transparent);
+}
+.tab.grouped {
+  box-shadow: inset 2px 0 0 var(--group, transparent);
+}
+
+/* Kleines Zieh-Bild: Das native Bild in Tabbreite würde den Ziel-Chip verdecken. */
+.drag-ghost {
+  position: fixed;
+  /* Außerhalb des Fensters: sichtbar gerendert für das Zieh-Bild, aber ohne
+     Aufblitzen in der Oberfläche. */
+  top: -100px;
+  left: 0;
+  z-index: 1;
+  width: 96px;
+  height: 26px;
+  box-sizing: border-box;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--accent, #8b7cf6);
+  border-radius: 8px;
+  background: var(--surface-2, #20222b);
+  color: var(--text, #ffffff);
+  font: 600 11px/1 system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.tab.grouped.active {
+  box-shadow: inset 2px 0 0 var(--group, transparent), var(--shadow-sm);
+}
+
+/* ------------------------------------------------------------- Anmelde-Dialog */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.auth-field .text-input {
+  width: 100%;
+}
+.auth-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.auth-warning {
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+.group-dots {
+  margin-top: 14px;
+}
+
+/* Gruppen in der senkrechten Tab-Leiste */
+.group-row {
+  gap: 8px;
+}
+.group-marker {
+  flex: 0 0 auto;
+  width: 3px;
+  align-self: stretch;
+  border-radius: 999px;
+  background: var(--group, var(--accent));
+}
+.group-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  transition: transform var(--speed) var(--ease);
+}
+.group-chevron.is-collapsed {
+  transform: rotate(-90deg);
+}
+.list-item.is-grouped {
+  box-shadow: inset 2px 0 0 var(--group, transparent);
+}
+
+/* Tab ziehen: der gezogene Eintrag tritt zurück, die Gruppe leuchtet auf. */
+.list-item.dragging {
+  opacity: 0.45;
+}
+.group-row.drop-into {
+  background: color-mix(in srgb, var(--group, var(--accent)) 22%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--group, var(--accent));
+}
+.group-row.drop-into .list-item-title {
+  color: var(--text);
+}
+
+/* ------------------------------------------------------- Aus Gruppe lösen */
+
+/*
+ * Sichtbares Ziel während des Ziehens: nur hier verlässt ein Tab seine Gruppe.
+ * Absolut gesetzt, damit die Tabs beim Erscheinen nicht unter dem Zeiger
+ * wegspringen – sonst landet ein für einen Tab gedachter Drop im Feld.
+ */
+.detach-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed color-mix(in srgb, var(--muted) 70%, transparent);
+  background: var(--chrome);
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+  transition: background var(--speed), color var(--speed), border-color var(--speed);
+}
+.detach-zone[hidden] {
+  display: none;
+}
+.detach-zone.is-over {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 24%, var(--chrome));
+  color: var(--text);
+}
+.toolbar {
+  position: relative;
+}
+.sidebar-detach {
+  top: auto;
+  bottom: 14px;
+  left: 10px;
+  right: 10px;
+  transform: none;
+  height: 32px;
+}
+
+/* ==========================================================================
+   1.9.0 – Tab-Vorschau, Seiten-Apps, Download-Details
+   ========================================================================== */
+
+.tab-preview {
+  position: fixed;
+  z-index: 70;
+  width: 300px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  animation: preview-in 120ms ease-out;
+}
+.tab-preview[hidden] {
+  display: none;
+}
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab-preview-head {
+  padding: 1px 4px 7px;
+}
+.tab-preview-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-preview-sub {
+  font-size: 11px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tab-preview-media {
+  height: 170px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.tab-preview-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 16px;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+}
+.tab-preview-loading {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(100deg, var(--surface-3), var(--surface-2), var(--surface-3));
+  background-size: 200% 100%;
+  animation: preview-shimmer 1s linear infinite;
+}
+@keyframes preview-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.tab-preview-foot {
+  padding: 7px 4px 1px;
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Zähler am Download-Knopf statt eines bloßen Punktes. */
+.icon-btn .dot {
+  width: 14px;
+  height: 14px;
+  top: 3px;
+  right: 3px;
+  border-radius: 99px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+  color: var(--accent-text);
+}
+
+.apps-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.app-row {
+  cursor: pointer;
+}
+.inline-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.inline-controls .select {
+  min-width: 96px;
+}
+.overlay-panel.narrow {
+  max-width: 520px;
+  height: auto;
+  max-height: 90%;
+}
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+}
+.dl-path {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+  min-width: 0;
+}
+.dl-path > span {
+  /* Der Zielpfad steht vollständig da – notfalls in zwei Zeilen. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  text-align: left;
+}
+.dl-path .icon-btn {
+  opacity: 1;
+  flex: 0 0 auto;
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* EVE – lokaler Assistent */
+.eve-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  gap: 8px;
+  color: var(--text-2);
+}
+.eve-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 1px 3px;
+}
+.eve-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+.eve-brand strong {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.eve-local {
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.eve-status {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.eve-context {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.eve-label {
+  display: block;
+  margin: 7px 0 3px;
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.eve-context-text {
+  margin-top: 3px;
+  color: var(--text-2);
+  font-size: 10.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.eve-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.eve-actions .button {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 10.5px;
+}
+.eve-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-3);
+  font-size: 10px;
+  cursor: pointer;
+}
+.eve-check input {
+  accent-color: var(--accent);
+}
+.eve-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.eve-tools > .eve-label {
+  margin: 0 0 1px;
+}
+.eve-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eve-tool-button {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 10px;
+  text-align: left;
+}
+.eve-tool-clear {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 10px;
+  color: var(--accent);
+}
+.eve-tool-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.eve-tool-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-size: 10.5px;
+}
+.eve-tool-loading {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.eve-tool-error {
+  color: #ffc9c9;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.eve-tool-note {
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.eve-tool-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 8px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.eve-tool-meta > span:nth-child(odd) {
+  color: var(--text-3);
+}
+.eve-tool-key {
+  font-weight: 700;
+}
+.eve-outline-list,
+.eve-hit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.eve-outline-item {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-2);
+  font: 10px/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+.eve-outline-item:hover {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.eve-outline-level {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font: 8.5px/1 var(--mono);
+}
+.eve-table-select {
+  height: 25px;
+  font-size: 10px;
+}
+.eve-table-preview {
+  margin: 0;
+  max-height: 96px;
+  overflow: auto;
+  padding: 5px 6px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-2, var(--surface));
+  color: var(--text-2);
+  font: 9.5px/1.45 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.eve-hit {
+  padding: 4px 6px;
+  border-left: 2px solid var(--accent);
+  color: var(--text-2);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.eve-exportbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.eve-export-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--text-3);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eve-export-format {
+  flex: 0 0 auto;
+  width: 78px;
+  height: 25px;
+  font-size: 9.5px;
+}
+.eve-export-button {
+  flex: 0 0 auto;
+  height: 25px;
+  padding: 0 7px;
+  font-size: 10px;
+}
+.eve-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.eve-quick .button {
+  height: 25px;
+  padding: 0 7px;
+  font-size: 10px;
+}
+.eve-language {
+  height: 25px;
+  max-width: 92px;
+  font-size: 10px;
+}
+.eve-chatbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.eve-chat-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 27px;
+  font-size: 10.5px;
+}
+.eve-messages {
+  flex: 1 1 auto;
+  min-height: 90px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 1px;
+}
+.eve-message {
+  margin: 0 0 9px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.eve-message.user {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+}
+.eve-message-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.eve-role {
+  color: var(--accent);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.eve-time {
+  color: var(--text-3);
+  font-size: 9px;
+}
+.eve-message-text {
+  color: var(--text);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.eve-message .icon-btn {
+  margin-top: 4px;
+}
+.eve-empty {
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 8px 3px;
+}
+.eve-thinking {
+  color: var(--accent);
+  font-size: 10.5px;
+  padding: 4px;
+}
+.eve-composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+}
+.eve-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 120px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 7px;
+  font: 11px/1.4 var(--sans);
+  outline: none;
+}
+.eve-input:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}
+.eve-composer .button {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 9px;
+  font-size: 10.5px;
+}
+.eve-error,
+.eve-notice {
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eve-error {
+  border: 1px solid color-mix(in srgb, #ef4444 45%, var(--line));
+  background: color-mix(in srgb, #ef4444 12%, var(--surface));
+  color: #ffc9c9;
+}
+.eve-notice {
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.eve-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+}
+.eve-note,
+.eve-hint {
+  color: var(--text-3);
+  font-size: 10px;
+  line-height: 1.45;
+  margin-bottom: 5px;
+}
+.eve-field {
+  width: 100%;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 7px;
+  font-size: 11px;
+  outline: none;
+}
+.eve-field:focus {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+}

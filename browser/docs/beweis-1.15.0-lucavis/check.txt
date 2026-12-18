@@ -1,0 +1,10 @@
+
+> nova-browser@1.15.0 check
+> node --experimental-vm-modules scripts/check.js
+
+· Dateien geprüft: 45 CommonJS, 25 ES-Module
+· HTML-Kennungen: 63, benutzt: 59
+· Icons definiert: 49, benutzt: 45
+
+✔ Keine Probleme gefunden.
+CHECK_EXIT=0

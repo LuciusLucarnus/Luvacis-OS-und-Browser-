@@ -1,0 +1,15 @@
+UI-Pruefung im Demo-Modus (Chromium-Preview, ?demo=1), 18. Dezember 2026
+
+- sessionStorage vor jedem Durchlauf geleert; Demo-Daten laden frisch (keine alten Nova-Texte sichtbar).
+- Alle 12 Einstellungssektionen geoeffnet: Allgemein, Standardbrowser, Darstellung, Suche, Datenschutz, Tabs & Speicher, Downloads, Erweitert, Erweiterungen, Daten & Pfade, Tastenkuerzel, Ueber Lucavis.
+- Alle 9 Seitenleisten-Ansichten geoeffnet: Tabs, Lesezeichen, Verlauf, Downloads, Notizen, Kopierverlauf, EVE, Schutz, Web-Panel; Seiten-Apps stehen als eigener Abschnitt unter den Tabs.
+- Startseite, Downloads, Verlauf, Befehlspalette, Schutz-Panel, Sperrseite, Fehlerseite, Pausenseite geprueft.
+- Viewports 1440x900, 1280x720, 1024x700, 860x640: kein horizontales Ueberlaufen (scrollWidth = innerWidth), keine abgeschnittenen Bedienelemente; Einstellungs-Panel 960x760 bei 1440x900 (max-height 760 px), passt bei 860x640 vollstaendig.
+- Startseite bei 1440x900: 4-spaltige Schnellzugriffe und Zuletzt-Liste; scrollHeight = clientHeight = 777 px, kein Scrollbalken.
+- Klickflaechen gemessen: Tab-Schliessen 24x24, Toolbar-Klein 32x32, Zeilen-Aktion 30x30, Schutz-Chip 49x32, Suchmaschinen-Chip 115x32, Gruppen-Chip 139x32, Verlauf-Link 152x30, Schutz-Pill Startseite 112x32, Schalter 38x22 mit 42x32 grosser Trefferflaeche (::before), Schalter-Zeile 32 px.
+- Keine JS-Fehler der App in der Konsole (nur Proxy-CSP-Hinweis auf Cloudflare-Beacon ignoriert).
+- Sichtbare Texte: keine Zeile mit 'Nova'; Titel Lucavis Browser, Marke L / Lucavis Browser, 'Ueber Lucavis' zeigt 'Lucavis Browser 1.15.0 (Vorschau)', Hinweis Einstellungen > Erweitert > Schutz.
+- Kontraste Dark 16.7/9.2/5.6, AMOLED 19.2/9.5/6.1; Light --text-3 auf #5d6880 angehoben (>= 4.6).
+- prefers-reduced-motion und prefers-reduced-transparency in app.css; Sperr- und Fehlerseite schalten Transitionen bei prefers-reduced-motion ab.
+- Vorher/Nachher-Bilder: 13 Paare, 1200x750, 256-Farben-PNG, zusammen ca. 2,0 MB.
+- Grenze: Demo-Modus statt echter Electron-Instanz; Electron in dieser Umgebung nicht startbar (GTK/NSS/X11 fehlen), Windows nicht ausgefuehrt.
