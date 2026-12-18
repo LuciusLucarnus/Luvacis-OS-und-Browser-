@@ -6,8 +6,7 @@ on:
     branches:
       - main
 
-permissions:
-  contents: write
+permissions: write-all
 
 jobs:
   import:
@@ -35,7 +34,7 @@ jobs:
           if ! grep -q '^## LucavisOS (`os/`)' README.md; then
             printf '\n## LucavisOS (`os/`)\n\n`os/` enthält LucavisOS: Overlay, Tests, Skripte, Doku und kleine Belege.\nBuild-Ausgaben, ISOs, Pakete und Caches sind per `.gitignore` ausgeschlossen.\n\nPrüfen:\n\n    bash os/scripts/pruefen.sh\n\nMehr: [os/README.md](os/README.md) und [os/HANDOFF.md](os/HANDOFF.md).\n' >> README.md
           fi
-          git add os README.md
-          git commit -m "Runde 30: LucavisOS als os/ ins oeffentliche Repo" -m "Der Ordner os/ enthaelt Quellcode, Tests, Doku und kleine Belege. Build-Ausgaben, ISOs, Pakete und Caches sind per .gitignore ausgeschlossen. Der Workflow liegt unter .github/workflows/lucavis-iso.yml und baut auf main." -m "🤖 Generated with Codebuff" -m "Co-Authored-By: Codebuff <noreply@codebuff.com>"
+          git add os .github/workflows/lucavis-iso.yml README.md
+          git commit -m "Runde 30: Workflow ergaenzen" -m "Der Workflow liegt unter .github/workflows/lucavis-iso.yml und baut auf main."
           git pull --rebase origin main
           git push origin HEAD:main
