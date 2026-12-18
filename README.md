@@ -1,11 +1,22 @@
 # Luvacis-OS-und-Browser-
 A fast, private desktop OS built on Debian. Quiet like a workstation, easy like Windows: clear icons, a familiar taskbar and start menu, and none of the ads, accounts, tracking or forced updates. Free and local.
 
+## LucavisOS (`os/`)
+
+`os/` enthält LucavisOS: Overlay, Tests, Skripte, Doku und kleine Belege.
+Build-Ausgaben, ISOs, Pakete und Caches sind per `.gitignore` ausgeschlossen.
+
+Prüfen:
+
+    bash os/scripts/pruefen.sh
+
+Mehr: [os/README.md](os/README.md) und [os/HANDOFF.md](os/HANDOFF.md).
+
 ## What is in this repository
 
 - `browser/` – **Lucavis Browser**: a quiet, local-first browser on Chromium/Electron (tabs, groups,
   reader, sidebar, tracker protection, panic button, adult-site lock). Version 1.15.0.
-- `novaos/` – the desktop OS. This folder does not exist yet; the OS follows in a later step.
+- `os/` – **LucavisOS**: the desktop OS (Overlay, tests, build scripts, documentation).
 
 This repository is public. Secrets, tokens, private keys, personal data and build artifacts belong
 nowhere in Git. `node_modules/`, `release/` packages (the portable Windows exe is about 110 MB) and
