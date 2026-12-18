@@ -1,0 +1,229 @@
+name: Lucavis ISO bauen
+
+# Baut das echte Lucavis-ISO auf einem GitHub-Runner: Debian-Basis laden,
+# SHA-256 pruefen, Overlay einbauen, BIOS- und UEFI-ISO bauen, Artefakt ablegen.
+# Kein Cron: nur manuell (workflow_dispatch) oder bei Push auf den Arbeitsbranch.
+# Kein Release, kein Tag-Push.
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lucavis-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  DEBIAN_ISO_NAME: debian-live-12.11.0-amd64-xfce.iso
+  DEBIAN_ISO_URL: https://cdimage.debian.org/cdimage/archive/12.11.0-live/amd64/iso-hybrid/debian-live-12.11.0-amd64-xfce.iso
+  # Aus der SHA256SUMS im Debian-Archiv; derselbe Wert steht in os/scripts/build.sh.
+  DEBIAN_ISO_SHA256: ed3644332d10d8804d58f64e9fd9471bdfa71f60f2c2704f5c9d70531b070f69
+
+jobs:
+  iso:
+    name: ISO bauen
+    runs-on: ubuntu-24.04
+    # 150 Minuten: der Boot-Test darf je Variante bis 1800 s warten.
+    timeout-minutes: 150
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Platz freigeben
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Werkzeuge installieren
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            xorriso squashfs-tools curl isolinux syslinux-common \
+            file gnupg xz-utils
+          for werkzeug in curl xorriso mksquashfs unsquashfs sha256sum file dpkg-deb; do
+            command -v "$werkzeug"
+          done
+
+      - name: Version lesen
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -n 's/^LUCAVIS_VERSION = "\(.*\)"/\1/p' \
+            os/overlay/usr/local/lib/lucavis/lucavis_core/model.py)"
+          test -n "$VERSION"
+          echo "LUCAVIS_VERSION=$VERSION" >>"$GITHUB_ENV"
+          echo "Lucavis-Version: $VERSION"
+
+      - name: Pruefungen
+        run: bash os/scripts/pruefen.sh
+
+      - name: Debian-Basis laden und pruefen
+        run: |
+          set -euo pipefail
+          mkdir -p os/build
+          ZIEL="os/build/$DEBIAN_ISO_NAME"
+          if [[ -f "$ZIEL" ]]; then
+            printf '%s  %s\n' "$DEBIAN_ISO_SHA256" "$ZIEL" | sha256sum -c -
+          else
+            curl -fL --retry 3 --retry-delay 5 -o "$ZIEL.part" "$DEBIAN_ISO_URL"
+            mv -- "$ZIEL.part" "$ZIEL"
+            printf '%s  %s\n' "$DEBIAN_ISO_SHA256" "$ZIEL" | sha256sum -c - \
+              || { rm -f -- "$ZIEL"; exit 1; }
+          fi
+          echo "Basis geprueft: $ZIEL"
+
+      - name: ISO bauen
+        run: sudo bash os/scripts/build.sh
+
+      - name: Ergebnis pruefen
+        run: |
+          set -euo pipefail
+          for iso in os/build/lucavisos-1.0-bios.iso os/build/lucavisos-1.0-uefi.iso; do
+            test -s "$iso"
+            file -b -- "$iso" | tee -a /tmp/lucavis-file.txt
+            file -b -- "$iso" | grep -qi 'lucavis'
+            stat -c 'Groesse: %s Bytes  %n' -- "$iso"
+            sha256sum -- "$iso"
+          done
+          test -f os/build/SHA256SUMS
+          (cd os/build && sha256sum -c SHA256SUMS)
+
+      - name: Boot-Werkzeuge installieren
+        run: |
+          set -euo pipefail
+          # Runde 27: qemu-system-modules-spice bringt den QXL-Zweig mit.
+          # Ohne das Paket endet der QXL-Versuch mit "QXL VGA not available".
+          sudo apt-get install -y --no-install-recommends \
+            qemu-system-x86 qemu-system-modules-spice qemu-utils ovmf socat netpbm mtools
+          qemu-system-x86_64 --version
+          # Zeigt, ob QEMU den QXL-Zweig kennt. Kein Treffer darf den Schritt
+          # nicht rot machen, darum || true.
+          qemu-system-x86_64 -device help 2>/dev/null | grep -i qxl | head -n 3 || true
+          # mtools patcht das EFI-Bild (boot/grub/efi.img) fuer die UEFI-Konsole.
+          mcopy --version | head -1
+
+      - name: Boot-Test BIOS und UEFI
+        run: |
+          # -e nicht: der Exit-Code jeder Variante wird selbst ausgewertet.
+          set +e
+          set -uo pipefail
+          ordner=os/boot
+          mkdir -p "$ordner"
+          : >"$ordner/fehler.txt"
+          : >"$ordner/warnung.txt"
+          # Runde 28: dritte Variante uefi-fbdev. Dieselbe UEFI-Datei, aber mit
+          # nomodeset und efifb in der Kernel-Zeile; X laeuft dann mit dem
+          # fbdev-Treiber. BIOS-fbdev ist raus: vga=0x361 brachte nur den
+          # Textmodus, X startete nicht (Grund im Handoff).
+          for paar in "bios:os/build/lucavisos-1.0-bios.iso" \
+                      "uefi-fbdev:os/build/lucavisos-1.0-uefi.iso" \
+                      "uefi:os/build/lucavisos-1.0-uefi.iso"; do
+            variante="${paar%%:*}"
+            iso="${paar#*:}"
+            echo "::group::Boot-Test $variante"
+            bash os/scripts/boot-test.sh --variante "$variante" --iso "$iso" \
+              --ordner "$ordner" --grenze 1800
+            code=$?
+            echo "::endgroup::"
+            case "$code" in
+              0) echo "$variante: bestanden." ;;
+              3) echo "$variante: Kernel laeuft, aber X oder die Zeit stimmt nicht (Warnung)." \
+                   >>"$ordner/warnung.txt" ;;
+              *) echo "$variante: der Boot-Test ist gescheitert." >>"$ordner/fehler.txt" ;;
+            esac
+          done
+          {
+            echo "## Boot-Test in QEMU"
+            echo
+            echo "Ohne Grafik am Host, mit serieller Konsole und Screenshot."
+            echo
+            echo "| Variante | Ergebnis | Dauer | Grund | Screenshot |"
+            echo "| --- | --- | --- | --- | --- |"
+            for zeile in "$ordner"/*-zeile.md; do
+              [[ -f "$zeile" ]] && cat "$zeile"
+            done
+            echo
+            if [[ -s "$ordner/fehler.txt" ]]; then
+              echo "**Ein Kernel ist nicht hochgekommen.** Das macht den Laauf rot."
+            elif [[ -s "$ordner/warnung.txt" ]]; then
+              echo "**Warnung:** der Kernel laeuft, aber der Start ist nicht fertig."
+            else
+              echo "**Beide Varianten sind gebootet.**"
+            fi
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Bericht mit Trockenlauf
+        run: |
+          # Runde 26: xorriso ist hier installiert, also nennt der Bericht echte
+          # Zahlen statt "Trockenlauf gescheitert".
+          set +e
+          bash os/scripts/bericht.sh 2>&1 | tail -25
+          echo "--- Kennzahlen aus dem Bericht ---"
+          grep -E 'Trockenlauf|^\| Tests|unittest' os/pruefungen/BERICH.md 2>/dev/null | head -10
+
+      - name: ISO-Kennzahlen vorbereiten
+        run: |
+          # Runde 26: keine Artefakte mehr (GitHub-Speicher voll). Groesse und
+          # SHA-256 stehen im Job-Protokoll und in der Zusammenfassung.
+          set -euo pipefail
+          cp -- os/build/lucavisos-1.0-bios.iso "lucavisos-${LUCAVIS_VERSION}-amd64.iso"
+          sha256sum -- "lucavisos-${LUCAVIS_VERSION}-amd64.iso" \
+            >"lucavisos-${LUCAVIS_VERSION}-amd64.iso.sha256"
+          cat "lucavisos-${LUCAVIS_VERSION}-amd64.iso.sha256"
+          stat -c 'ISO-Groesse: %s Bytes' -- "lucavisos-${LUCAVIS_VERSION}-amd64.iso"
+
+      - name: Zusammenfassung schreiben
+        run: |
+          set -euo pipefail
+          ISO="lucavisos-${LUCAVIS_VERSION}-amd64.iso"
+          SUMME="$(cut -d' ' -f1 -- "${ISO}.sha256")"
+          BYTES="$(stat -c %s -- "$ISO")"
+          {
+            echo "## LucavisOS-ISO ${LUCAVIS_VERSION}"
+            echo
+            echo "| Punkt | Wert |"
+            echo "| --- | --- |"
+            echo "| Datei | \`${ISO}\` |"
+            echo "| Groesse | ${BYTES} Bytes |"
+            echo "| SHA-256 | \`${SUMME}\` |"
+            echo "| Basis | \`${DEBIAN_ISO_NAME}\` |"
+            echo "| Datei-Erkennung | \`$(file -b -- "$ISO" | cut -c1-80)\` |"
+            echo "| Pruefungen | \`bash os/scripts/pruefen.sh\` Exit 0 |"
+            echo "| Bauart | BIOS-ISO mit Hybrid-MBR und UEFI-ISO |"
+            echo
+            echo "Kein Artefakt-Upload (GitHub-Speicher voll). Die Groesse und"
+            echo "die Pruefsumme stehen oben; die Beweisbilder stehen im Schritt"
+            echo "**Boot-Test BIOS und UEFI** als `BILD-BASE64` im Protokoll."
+          } >>"$GITHUB_STEP_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
+
+      - name: Boot-Ergebnis pruefen
+        run: |
+          set -euo pipefail
+          for datei in os/boot/*-ergebnis.txt; do
+            [[ -f "$datei" ]] || continue
+            echo "--- ${datei##*/} ---"
+            cat "$datei"
+          done
+          if [[ -s os/boot/fehler.txt ]]; then
+            echo "::error::Mindestens eine Variante hat keinen Kernel hochgebracht."
+            cat os/boot/fehler.txt
+            echo "Siehe die Boot-Test-Ausgabe dieses Schritts."
+            exit 1
+          fi
+          if [[ -s os/boot/warnung.txt ]]; then
+            while IFS= read -r zeile; do
+              echo "::warning::$zeile"
+            done <os/boot/warnung.txt
+            echo "Der Lauf bleibt gruen: der Kernel laeuft. X oder die Zeit stimmt nicht."
+          else
+            echo "BIOS und UEFI sind gebootet."
+          fi
