@@ -21,9 +21,10 @@ jobs:
       - name: Download browser archive
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 5 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1797588271.d2051deb96815243/w3ArB4wZgWrP/browser-import.tar.gz" -o /tmp/browser.tar.gz
+          curl -fsSL --retry 5 --retry-delay 5 -A "Mozilla/5.0" "https://tmpfiles.org/dl/1797588403.af758d5c63bb2384/w7AsBzwDMvFf/browser-import.tar.gz" -o /tmp/browser.tar.gz
           echo "ba21794d837b262fc2e4515795ce27612d9f1d5e2171132ba5ee15cb86ee22d5  /tmp/browser.tar.gz" | sha256sum -c -
-          tar -tzf /tmp/browser.tar.gz | head -3
+          tar -tzf /tmp/browser.tar.gz > /tmp/browser-list.txt
+          head -3 /tmp/browser-list.txt
       - name: Commit browser files
         run: |
           set -euo pipefail
