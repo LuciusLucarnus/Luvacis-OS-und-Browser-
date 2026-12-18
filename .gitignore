@@ -1,0 +1,26 @@
+# Dependencies and build output (the portable exe is >100 MB and stays out of Git)
+node_modules/
+browser/node_modules/
+release/
+browser/release/
+dist/
+out/
+browser/dist/
+browser/out/
+
+# Logs, caches, OS cruft
+*.log
+.cache/
+browser/.cache/
+.DS_Store
+Thumbs.db
+
+# Secrets and keys (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.pfx
+*.p12
