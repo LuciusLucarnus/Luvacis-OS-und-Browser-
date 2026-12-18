@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Startet den Lucavis-Fokus-Modus."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_ui.fokus import run  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(run())

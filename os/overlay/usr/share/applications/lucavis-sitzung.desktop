@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Sitzung wiederherstellen
+Comment=Offene Fenster merken und beim naechsten Anmelden wieder oeffnen. Je Profil getrennt.
+Comment[en]=Remember open windows and reopen them at next login. Separate per profile.
+Exec=lucavis-sitzung
+Icon=lucavis-sitzung
+Terminal=false
+Categories=Utility;System;GTK;
+Keywords=Sitzung;Fenster;Wiederherstellen;Session;Restore;
+StartupNotify=true
+StartupWMClass=lucavis-sitzung
+Hidden=false

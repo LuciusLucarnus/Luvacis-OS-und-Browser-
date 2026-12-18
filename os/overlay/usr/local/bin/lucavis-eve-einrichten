@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Richtet EVE ein: Ollama pruefen, Modell holen, Key setzen."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_cli.eve_einrichten import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

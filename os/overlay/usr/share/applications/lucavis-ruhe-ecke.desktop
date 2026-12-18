@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Ruhe-Ecke
+Name[en]=Calm Corner
+Comment=Timer, Umgebungsklaenge und Nicht stoeren. Ohne Netzwerk.
+Comment[en]=Timer, ambient sounds and do not disturb. No network.
+Exec=lucavis-ruhe-ecke
+Icon=lucavis-ruhe-ecke
+Terminal=false
+Categories=Utility;GTK;Amusement;
+Keywords=Ruhe;Entspannung;Timer;Regen;Nacht;Feuer;Fokus;
+StartupNotify=true
+StartupWMClass=lucavis-ruhe-ecke

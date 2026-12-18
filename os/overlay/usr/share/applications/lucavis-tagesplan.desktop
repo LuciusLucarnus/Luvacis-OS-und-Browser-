@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Tagesplan
+Name[en]=Daily plan
+Comment=Drei Prioritaeten und eine freie Liste. Nur lokal, je Tag getrennt.
+Comment[en]=Three priorities and a free list. Local only, one list per day.
+Exec=lucavis-tagesplan
+Icon=lucavis-tagesplan
+Terminal=false
+Categories=Office;Utility;GTK;
+Keywords=Tagesplan;Aufgaben;Prioritaeten;Fokus;Arbeit;
+StartupNotify=true
+StartupWMClass=lucavis-tagesplan
+Hidden=false

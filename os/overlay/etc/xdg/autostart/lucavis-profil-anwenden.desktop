@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis-Profil anwenden
+Comment=Setzt nach der Anmeldung das gespeicherte Profil
+Exec=lucavis-profil --anwenden
+NoDisplay=true
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

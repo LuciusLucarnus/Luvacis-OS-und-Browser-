@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Startet die Schnell-Suche (Super+Leertaste)."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_cli.schnell import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

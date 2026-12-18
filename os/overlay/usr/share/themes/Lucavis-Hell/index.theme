@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Lucavis-Hell
+Comment=Lucavis Theme, hell
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Lucavis-Hell
+MetacityTheme=Default
+IconTheme=Lucavis
+CursorTheme=Adwaita
+ButtonLayout=minimize,maximize,close

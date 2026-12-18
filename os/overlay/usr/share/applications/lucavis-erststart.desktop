@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lucavis Erststart
+Name[en]=Lucavis First Start
+Comment=Name, Sprache, Theme, Standardbrowser und Quest einrichten
+Comment[en]=Set name, language, theme, default browser and Quest
+Exec=lucavis-erststart --force
+Icon=lucavis-erststart
+Terminal=false
+Categories=System;Settings;
+Keywords=Lucavis;Erststart;Setup;
+StartupNotify=true

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Zwischenablage-Verlauf
+Comment=Die letzten 30 Kopien. Nur lokal, ohne Netz.
+Comment[en]=The last 30 copies. Local only, no network.
+Exec=lucavis-zwischenablage
+Icon=lucavis-zwischenablage
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Zwischenablage;Clipboard;Kopieren;Verlauf;
+StartupNotify=true
+StartupWMClass=lucavis-zwischenablage
+Hidden=false

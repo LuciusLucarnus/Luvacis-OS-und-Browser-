@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=WLAN
+Comment=WLAN-Status und Verbindung auf diesem Rechner
+Exec=lucavis-systembereich wlan
+Icon=lucavis-wlan
+Terminal=false
+Categories=System;Network;
+Keywords=WLAN;Netzwerk;Funk;Verbindung;
+StartupNotify=false
+NoDisplay=true
+Hidden=false

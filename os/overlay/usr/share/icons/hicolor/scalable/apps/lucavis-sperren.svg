@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Sperren</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <rect x="18" y="28" width="28" height="20" rx="4" fill="#EEF1F5"/>
+  <path d="M23 28 V23 C23 15 41 15 41 23 V28" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="37" r="3" fill="#1C2535"/>
+  <rect x="30.5" y="38" width="3" height="6" rx="1.5" fill="#1C2535"/>
+</svg>

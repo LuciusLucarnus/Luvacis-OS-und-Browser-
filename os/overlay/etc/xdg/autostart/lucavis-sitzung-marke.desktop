@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis Sitzungsmarke
+Comment=Schreibt eine Marke auf die serielle Konsole, wenn die Sitzung steht
+# Nur fuer den Boot-Test: ohne serielle Konsole passiert nichts.
+Exec=/usr/local/bin/lucavis-sitzung-marke
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

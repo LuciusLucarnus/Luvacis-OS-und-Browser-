@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Start
+Comment=Startmenue mit Suche, angehefteten Programmen und Programm-Liste
+Exec=lucavis-startmenue
+Icon=lucavis-start
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+StartupWMClass=lucavis-startmenue
+NoDisplay=true
+Hidden=false

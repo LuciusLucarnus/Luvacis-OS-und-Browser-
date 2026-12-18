@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Erststart</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <polygon points="32,12 40,26 38,40 26,40 24,26" fill="#EEF1F5"/>
+  <polygon points="29,41 35,41 32,50" fill="#E63E4A"/>
+  <circle cx="32" cy="26" r="3.5" fill="#1C2535"/>
+</svg>

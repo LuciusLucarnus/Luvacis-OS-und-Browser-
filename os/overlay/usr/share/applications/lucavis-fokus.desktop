@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fokus-Modus
+Name[en]=Focus mode
+Comment=Benachrichtigungen, Ton und Bildschirmschoner aus. Mit Timer und Statistik.
+Comment[en]=Notifications, sound and screensaver off. With timer and statistics.
+Exec=lucavis-fokus
+Icon=lucavis-fokus
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Fokus;Konzentration;Stille;Timer;Focus;
+StartupNotify=true
+StartupWMClass=lucavis-fokus
+Hidden=false

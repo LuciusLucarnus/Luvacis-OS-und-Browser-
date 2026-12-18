@@ -1,0 +1,22 @@
+# Lucavis Boot-Splash. Zeichnet nur Text und Farben, braucht kein Bild.
+
+Window.SetBackgroundTopColor(0.024, 0.039, 0.078);
+Window.SetBackgroundBottomColor(0.113, 0.086, 0.212);
+
+marke = Image.Text("Lucavis", 0.902, 0.929, 0.969);
+marke_sprite = Sprite(marke);
+marke_sprite.SetX(Window.GetWidth() / 2 - marke.GetWidth() / 2);
+marke_sprite.SetY(Window.GetHeight() / 2 - 80);
+
+status = Image.Text("Lucavis startet", 0.624, 0.698, 0.800);
+status_sprite = Sprite(status);
+status_sprite.SetX(Window.GetWidth() / 2 - status.GetWidth() / 2);
+status_sprite.SetY(Window.GetHeight() / 2 + 40);
+
+funktion = fun (text) {
+  status = Image.Text(text, 0.624, 0.698, 0.800);
+  status_sprite.SetImage(status);
+  status_sprite.SetX(Window.GetWidth() / 2 - status.GetWidth() / 2);
+};
+
+Plymouth.SetMessageFunction(funktion);

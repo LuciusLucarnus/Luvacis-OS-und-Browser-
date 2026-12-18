@@ -1,0 +1,10 @@
+==> TROCKENLAUF: kleiner Testbaum statt Debian-ISO. Kein Download, kein root.
+==> Arbeitsordner: os/build-trockenlauf
+FEHLER: Diese Werkzeuge fehlen: xorriso mksquashfs
+
+So installieren (Debian und Ubuntu):
+  sudo apt-get update
+  sudo apt-get install -y xorriso squashfs-tools isolinux
+
+Der Trockenlauf bricht hier ab. Das echte ISO braucht zusaetzlich curl
+und unsquashfs (auch in squashfs-tools).

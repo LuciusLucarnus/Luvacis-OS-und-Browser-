@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Papierkorb</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <line x1="16" y1="21" x2="48" y2="21" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="25,21 25,15 39,15 39,21" fill="none" stroke="#EEF1F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="20,27 44,27 42,49 22,49" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="28" y1="33" x2="28" y2="43" stroke="#EEF1F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="36" y1="33" x2="36" y2="43" stroke="#EEF1F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Tagesplan</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <rect x="16" y="18" width="32" height="30" rx="4" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="16" y1="26" x2="48" y2="26" stroke="#EEF1F5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="23" y1="13" x2="23" y2="21" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="41" y1="13" x2="41" y2="21" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="37" r="4" fill="#E63E4A"/>
+</svg>

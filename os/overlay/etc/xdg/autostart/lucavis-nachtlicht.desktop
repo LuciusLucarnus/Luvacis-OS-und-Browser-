@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nachtlicht-Wache
+Comment=Setzt abends die Farbtemperatur und morgens wieder zurueck
+Exec=/usr/local/bin/lucavis-nachtlicht --wache
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

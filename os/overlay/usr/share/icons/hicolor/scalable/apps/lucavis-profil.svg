@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Profil</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <circle cx="32" cy="24" r="8" fill="#EEF1F5"/>
+  <path d="M16 48 C16 38 23 35 32 35 C41 35 48 38 48 48 Z" fill="#EEF1F5"/>
+</svg>

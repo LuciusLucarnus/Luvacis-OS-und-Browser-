@@ -1,0 +1,104 @@
+#!/bin/sh
+# Beweise fuer Runde 24: Was steht im Framebuffer des Gasts?
+#
+# Das QEMU-Bild (screendump und VNC) war immer schwarz, obwohl der Desktop
+# laeuft. Diese Datei prueft die Gegenprobe von innen: Treiber, Groesse,
+# Tiefe und ein roher Abzug von /dev/fb0. Den Abzug wandelt der Boot-Test auf
+# dem Runner in ein Bild um (os/scripts/fb-bild.py) und zaehlt die Farben.
+#
+# Ausgabe ins Journal, damit sie ueber die serielle Konsole kommt:
+#   LUCAVIS-FB name=... virtual_size=... bpp=... fbset=... xrandr=...
+#   LUCAVIS-FB abzug=... bytes=...
+# Alles nur fuer Tests; ohne /dev/fb0 endet das Programm mit einem Satz.
+set -u
+
+melde() {
+    if command -v logger >/dev/null 2>&1; then
+        logger -t lucavis-fb "$*" 2>/dev/null || true
+    fi
+}
+
+sys="/sys/class/graphics/fb0"
+
+if [ ! -r /dev/fb0 ]; then
+    melde "LUCAVIS-FB fehlt: /dev/fb0 ist nicht lesbar"
+    exit 1
+fi
+
+name="unbekannt"
+virtual="unbekannt"
+bpp="unbekannt"
+[ -r "$sys/name" ] && name="$(cat "$sys/name" 2>/dev/null)"
+[ -r "$sys/virtual_size" ] && virtual="$(cat "$sys/virtual_size" 2>/dev/null)"
+[ -r "$sys/bits_per_pixel" ] && bpp="$(cat "$sys/bits_per_pixel" 2>/dev/null)"
+
+fbset_text="fbset fehlt"
+if command -v fbset >/dev/null 2>&1; then
+    fbset_text="$(fbset -i 2>&1 | tr '\n' '|')"
+fi
+
+xrandr_text="xrandr fehlt"
+if command -v xrandr >/dev/null 2>&1; then
+    xrandr_text="$(xrandr --current 2>&1 | tr '\n' '|')"
+fi
+
+melde "LUCAVIS-FB name=$name virtual_size=$virtual bpp=$bpp"
+melde "LUCAVIS-FB fbset=$fbset_text"
+melde "LUCAVIS-FB xrandr=$xrandr_text"
+
+# Roher Abzug. 8 MiB decken 1280x800 bei 32 Bit doppelt ab.
+heim="${HOME:-/tmp}"
+abzug="$heim/lucavis-fb.raw"
+info="$heim/lucavis-fb.info"
+if dd if=/dev/fb0 of="$abzug" bs=1M count=8 conv=noerror,sync 2>/dev/null; then
+    bytes="$(stat -c %s -- "$abzug" 2>/dev/null || echo 0)"
+    melde "LUCAVIS-FB abzug=$abzug bytes=$bytes"
+    printf 'name=%s\nvirtual_size=%s\nbits_per_pixel=%s\nbytes=%s\n' \
+        "$name" "$virtual" "$bpp" "$bytes" >"$info" 2>/dev/null || true
+else
+    melde "LUCAVIS-FB abzug scheitert: dd aus /dev/fb0"
+    exit 1
+fi
+
+# Welche Werkzeuge hat die Sitzung wirklich? Davon haengt Fenster-Zurueck ab.
+xdotool="nein"
+wmctrl="nein"
+command -v xdotool >/dev/null 2>&1 && xdotool="ja"
+command -v wmctrl >/dev/null 2>&1 && wmctrl="ja"
+melde "LUCAVIS-WERKZEUGE xdotool=$xdotool wmctrl=$wmctrl fbset=$(command -v fbset >/dev/null 2>&1 && echo ja || echo nein)"
+
+# Beide Dateien auf die Bild-Platte legen, wie lucavis-sitzung-marke es mit
+# dem PNG macht. Ohne Platte bleiben sie im Heimatordner.
+if [ -b /dev/vda ] && sudo -n true 2>/dev/null; then
+    # Eigener Einhängepunkt: Lauf 23 zeigte, dass drei Programme gleichzeitig
+    # auf /mnt/lucavis-bild arbeiteten. Jetzt hat jedes seinen eigenen.
+    ziel="/mnt/lucavis-bild-fb"
+    sudo -n mkdir -p "$ziel" 2>/dev/null || true
+    sudo -n modprobe vfat 2>/dev/null || true
+    eing=nein
+    i=0
+    while [ "$i" -lt 4 ]; do
+        if sudo -n mount -t vfat -o rw /dev/vda "$ziel" 2>"$heim/mount-fb.txt"; then
+            eing=ja
+            break
+        fi
+        sleep 2
+        i=$((i + 1))
+    done
+    if [ "$eing" = ja ]; then
+        for datei in "$abzug" "$info"; do
+            if sudo -n cp -- "$datei" "$ziel/"; then
+                melde "LUCAVIS-FB kopiert: $(basename -- "$datei")"
+            else
+                melde "LUCAVIS-FB Kopie scheitert: $(basename -- "$datei")"
+            fi
+        done
+        sudo -n umount "$ziel" 2>/dev/null || true
+    else
+        melde "LUCAVIS-FB /dev/vda laesst sich nicht einhaengen: $(head -n1 "$heim/mount-fb.txt" 2>/dev/null)"
+    fi
+else
+    melde "LUCAVIS-FB keine Platte /dev/vda"
+fi
+
+exit 0

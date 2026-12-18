@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Dateien
+Name[en]=Files
+Comment=Dateien und Ordner auf diesem Rechner oeffnen
+Comment[en]=Open files and folders on this computer
+Exec=thunar
+Icon=lucavis-dateien
+Terminal=false
+Categories=System;FileManager;Utility;
+Keywords=Dateien;Ordner;Dateimanager;Files;Thunar;
+StartupNotify=true
+Hidden=false

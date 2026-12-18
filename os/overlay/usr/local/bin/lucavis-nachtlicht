@@ -1,0 +1,162 @@
+#!/usr/bin/python3
+"""Nachtlicht: Bildschirm abends waermer, mit Zeitfenster und Regler.
+
+Runde 28. Die Farbtemperatur senkt ``xrandr --gamma``. Das braucht keinen
+Compositor und kein Paket ausserhalb des ISO.
+
+    lucavis-nachtlicht --an
+    lucavis-nachtlicht --aus
+    lucavis-nachtlicht --staerke 70
+    lucavis-nachtlicht --von 21:00 --bis 07:00
+    lucavis-nachtlicht --status
+    lucavis-nachtlicht --wache      (Autostart, prueft alle 5 Minuten)
+    lucavis-nachtlicht --einstellen (Fenster mit Schalter und Regler)
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_core import nachtlicht  # noqa: E402
+
+WACHE_SEKUNDEN = 300
+
+
+def laufen(befehl: list[str]) -> tuple[int, str]:
+    try:
+        ergebnis = subprocess.run(befehl, capture_output=True, text=True, check=False)
+    except OSError as fehler:
+        return 127, str(fehler)
+    return ergebnis.returncode, ergebnis.stdout + ergebnis.stderr
+
+
+def zeige(zeilen: list[str]) -> None:
+    for zeile in zeilen:
+        print(zeile)
+
+
+def wache() -> int:
+    """Laeuft im Hintergrund: im Zeitfenster waermer, sonst normal."""
+    while True:
+        einstellung = nachtlicht.laden()
+        if einstellung.an:
+            zeige(nachtlicht.jetzt_anwenden(laufen, einstellung))
+        time.sleep(WACHE_SEKUNDEN)
+
+
+def einstellen_fenster() -> int:
+    """Kleines Fenster mit Schalter, Zeitfeldern und Regler."""
+    try:
+        import gi
+
+        gi.require_version("Gtk", "3.0")
+        from gi.repository import Gtk  # noqa: PLC0415
+    except (ImportError, ValueError) as fehler:
+        print(f"NACHTLICHT nein grund=gtk fehlt ({fehler})")
+        return 3
+
+    einstellung = nachtlicht.laden()
+    fenster = Gtk.Window(title="Nachtlicht")
+    fenster.set_default_size(360, 220)
+    gitter = Gtk.Grid(column_spacing=12, row_spacing=12, margin=18)
+    fenster.add(gitter)
+
+    schalter = Gtk.Switch()
+    schalter.set_active(einstellung.an)
+    gitter.attach(Gtk.Label(label="Nachtlicht an", xalign=0), 0, 0, 1, 1)
+    gitter.attach(schalter, 1, 0, 1, 1)
+
+    staerke = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 5)
+    staerke.set_value(einstellung.staerke)
+    staerke.set_hexpand(True)
+    gitter.attach(Gtk.Label(label="Stärke", xalign=0), 0, 1, 1, 1)
+    gitter.attach(staerke, 1, 1, 1, 1)
+
+    von = Gtk.Entry(text=einstellung.von)
+    bis = Gtk.Entry(text=einstellung.bis)
+    gitter.attach(Gtk.Label(label="Von", xalign=0), 0, 2, 1, 1)
+    gitter.attach(von, 1, 2, 1, 1)
+    gitter.attach(Gtk.Label(label="Bis", xalign=0), 0, 3, 1, 1)
+    gitter.attach(bis, 1, 3, 1, 1)
+
+    stand = Gtk.Label(label=einstellung.beschreibung(), xalign=0)
+    gitter.attach(stand, 0, 5, 2, 1)
+
+    def sichern(_knopf=None) -> None:
+        neu = nachtlicht.Nachtlicht(
+            an=schalter.get_active(),
+            staerke=nachtlicht.staerke_begrenzen(staerke.get_value()),
+            von=von.get_text().strip() or nachtlicht.VON_STANDARD,
+            bis=bis.get_text().strip() or nachtlicht.BIS_STANDARD,
+        )
+        nachtlicht.speichern(neu)
+        zeige(nachtlicht.anwenden(laufen, neu))
+        stand.set_text(neu.beschreibung())
+
+    knopf = Gtk.Button(label="Übernehmen")
+    knopf.connect("clicked", sichern)
+    gitter.attach(knopf, 0, 4, 2, 1)
+
+    fenster.connect("destroy", Gtk.main_quit)
+    fenster.show_all()
+    Gtk.main()
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    taster = argparse.ArgumentParser(description="Nachtlicht fuer den Bildschirm")
+    taster.add_argument("--an", action="store_true", help="Nachtlicht einschalten")
+    taster.add_argument("--aus", action="store_true", help="Nachtlicht ausschalten")
+    taster.add_argument("--staerke", type=int, help="Stärke 0 bis 100")
+    taster.add_argument("--von", help="Beginn, z. B. 21:00")
+    taster.add_argument("--bis", help="Ende, z. B. 07:00")
+    taster.add_argument("--status", action="store_true", help="Einstellung zeigen")
+    taster.add_argument("--wache", action="store_true", help="im Hintergrund pruefen")
+    taster.add_argument("--einstellen", action="store_true", help="Fenster oeffnen")
+    args = taster.parse_args(argv)
+
+    if args.einstellen:
+        return einstellen_fenster()
+    if args.wache:
+        return wache()
+
+    einstellung = nachtlicht.laden()
+    geaendert = False
+    if args.von:
+        if nachtlicht.uhrzeit_minuten(args.von) < 0:
+            print(f"NACHTLICHT nein grund=zeit falsch: {args.von}")
+            return 2
+        einstellung = einstellung.with_(von=args.von)
+        geaendert = True
+    if args.bis:
+        if nachtlicht.uhrzeit_minuten(args.bis) < 0:
+            print(f"NACHTLICHT nein grund=zeit falsch: {args.bis}")
+            return 2
+        einstellung = einstellung.with_(bis=args.bis)
+        geaendert = True
+    if args.staerke is not None:
+        einstellung = einstellung.with_(staerke=nachtlicht.staerke_begrenzen(args.staerke))
+        geaendert = True
+    if args.an:
+        einstellung = einstellung.with_(an=True)
+        geaendert = True
+    if args.aus:
+        einstellung = einstellung.with_(an=False)
+        geaendert = True
+
+    if geaendert:
+        nachtlicht.speichern(einstellung)
+    if geaendert or args.status:
+        print(einstellung.beschreibung())
+    if geaendert:
+        zeige(nachtlicht.anwenden(laufen, einstellung))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

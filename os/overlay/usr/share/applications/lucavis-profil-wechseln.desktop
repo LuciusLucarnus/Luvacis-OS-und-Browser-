@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Profil wechseln
+Name[en]=Switch profile
+Comment=Arbeitsplatz oder Feierabend
+Comment[en]=Work or evening
+Exec=lucavis-profil --toggle
+Icon=lucavis-profil
+Terminal=false
+Categories=Utility;
+Keywords=Profil;Arbeit;Feierabend;Fokus;
+StartupNotify=false

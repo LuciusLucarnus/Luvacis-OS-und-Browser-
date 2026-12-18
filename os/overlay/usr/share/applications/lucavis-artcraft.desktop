@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ArtCraft Launcher
+Comment=Installiert und aktualisiert die Craft-Apps. Startet ohne Netz.
+Exec=lucavis-artcraft
+Icon=lucavis-artcraft
+Terminal=false
+Categories=Graphics;Utility;GTK;
+Keywords=ArtCraft;Launcher;PhotoCraft;VectorCraft;FilmCraft;
+StartupNotify=true
+Hidden=false

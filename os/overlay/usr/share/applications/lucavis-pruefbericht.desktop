@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pruefbericht
+Name[en]=System check
+Comment=Prueft Lucavis: Benutzer, Autologin, Theme, Apps, Quest, Browser, Speicher.
+Comment[en]=Checks Lucavis: user, autologin, theme, apps, Quest, browser, disk space.
+Exec=lucavis-pruefbericht
+Icon=lucavis-pruefbericht
+Terminal=false
+Categories=System;Utility;GTK;
+Keywords=Pruefung;Bericht;Status;Diagnose;System;
+StartupNotify=true
+StartupWMClass=lucavis-pruefbericht

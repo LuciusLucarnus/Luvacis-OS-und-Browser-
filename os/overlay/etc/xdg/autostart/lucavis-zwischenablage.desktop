@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Zwischenablage-Verlauf
+Comment=Merkt die letzten Kopien im Arbeitsplatz. Kein Netz.
+Exec=lucavis-zwischenablage --dienst
+Icon=lucavis-zwischenablage
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-Lucavis-Profil=arbeit
+NoDisplay=true

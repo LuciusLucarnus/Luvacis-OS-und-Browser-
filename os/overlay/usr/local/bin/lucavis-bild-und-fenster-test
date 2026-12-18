@@ -1,0 +1,275 @@
+#!/bin/sh
+# Der trennende Test aus Runde 24: Zeichnet X wirklich, und kommt das Bild an?
+#
+# Ablauf in der Sitzung:
+#   1. Warten, bis X antwortet.
+#   2. xwd -root  -> was X selbst sieht (Desktop).
+#   3. xsetroot -solid red
+#   4. xwd -root  -> jetzt rot?  (A: nein -> X zeichnet nichts)
+#   5. dd /dev/fb0 -> ist der Framebuffer rot? (B: nein -> Scanout fehlt)
+#   6. Fenstertest fuer Fenster-Zurueck: xmessage auf Position, beenden,
+#      zurueckholen, Position erneut messen.
+#
+# Alles landet im Journal (LUCAVIS-...) und, wenn die Bild-Platte da ist, als
+# Datei auf /dev/vda. Der Boot-Test wertet das aus.
+set -u
+
+melde() {
+    if command -v logger >/dev/null 2>&1; then
+        logger -t lucavis-bildtest "$*" 2>/dev/null || true
+    fi
+}
+
+heim="${HOME:-/tmp}"
+ordner="$heim/lucavis-test"
+mkdir -p "$ordner" 2>/dev/null || ordner="${TMPDIR:-/tmp}/lucavis-test"
+mkdir -p "$ordner" 2>/dev/null || true
+# Lauf 24: zwei Sitzungen starteten den Test gleichzeitig und ueberschrieben
+# sich auf der Bild-Platte. mkdir ist atomar, die zweite Sitzung haelt sich raus.
+if ! mkdir "$heim/lucavis-bildtest-sperre" 2>/dev/null; then
+    melde "LUCAVIS-TEST zweite Sitzung: uebersprungen"
+    exit 0
+fi
+# 1. X abwarten, hoechstens 120 s.
+i=0
+while [ "$i" -lt 24 ]; do
+    if command -v xdpyinfo >/dev/null 2>&1 && xdpyinfo >/dev/null 2>&1; then
+        break
+    fi
+    sleep 5
+    i=$((i + 1))
+done
+if ! command -v xdpyinfo >/dev/null 2>&1 || ! xdpyinfo >/dev/null 2>&1; then
+    melde "LUCAVIS-TEST nein: X antwortet nicht"
+    exit 1
+fi
+melde "LUCAVIS-TEST start DISPLAY=${DISPLAY:-leer}"
+
+# Dateien ablegen, solange die Sitzung noch lebt. Lauf 23 zeigte: die Kopie
+# am Ende kam nie dran, weil der Boot-Test QEMU kurz nach dem Desktop beendet.
+# Darum hier eine eigene Funktion, die sofort nach jedem Schritt kopiert.
+ablegen() {
+    [ -b /dev/vda ] || return 0
+    sudo -n true 2>/dev/null || return 0
+    ziel="/mnt/lucavis-bild-test"
+    sudo -n mkdir -p "$ziel" 2>/dev/null || true
+    sudo -n modprobe vfat 2>/dev/null || true
+    eing=nein
+    i=0
+    while [ "$i" -lt 4 ]; do
+        if sudo -n mount -t vfat -o rw /dev/vda "$ziel" 2>"$ordner/mount.txt"; then
+            eing=ja
+            break
+        fi
+        sleep 2
+        i=$((i + 1))
+    done
+    if [ "$eing" = nein ]; then
+        melde "LUCAVIS-TEST /dev/vda laesst sich nicht einhaengen: $(head -n1 "$ordner/mount.txt" 2>/dev/null)"
+        return 0
+    fi
+    for datei in "$@"; do
+        [ -f "$datei" ] || continue
+        if sudo -n cp -- "$datei" "$ziel/"; then
+            melde "LUCAVIS-TEST kopiert: $(basename -- "$datei")"
+        else
+            melde "LUCAVIS-TEST Kopie scheitert: $(basename -- "$datei")"
+        fi
+    done
+    sudo -n umount "$ziel" 2>/dev/null || true
+}
+
+# Werkzeuge nennen. Fehlt eins, steht das im Protokoll statt in einer Fehlermeldung.
+for werkzeug in xwd xsetroot xdotool wmctrl xmessage; do
+    if command -v "$werkzeug" >/dev/null 2>&1; then
+        melde "LUCAVIS-TEST werkzeug $werkzeug=ja"
+    else
+        melde "LUCAVIS-TEST werkzeug $werkzeug=nein"
+    fi
+done
+
+# 2. Was sieht X vorher?
+if command -v xwd >/dev/null 2>&1; then
+    if xwd -root -silent >"$ordner/xwd-vorher.xwd" 2>/dev/null; then
+        melde "LUCAVIS-TEST xwd vorher bytes=$(stat -c %s -- "$ordner/xwd-vorher.xwd" 2>/dev/null || echo 0)"
+    else
+        melde "LUCAVIS-TEST xwd vorher scheitert"
+    fi
+fi
+
+# 3. Rot setzen. xsetroot schreibt ins Wurzelfenster, also ohne Fenstermanager.
+rot=nein
+if command -v xsetroot >/dev/null 2>&1 && xsetroot -solid red 2>/dev/null; then
+    rot=ja
+    melde "LUCAVIS-TEST xsetroot rot=ja"
+else
+    melde "LUCAVIS-TEST xsetroot rot=nein"
+fi
+sleep 2
+
+# 4. Was sieht X jetzt?
+if [ "$rot" = ja ] && command -v xwd >/dev/null 2>&1; then
+    if xwd -root -silent >"$ordner/xwd-rot.xwd" 2>/dev/null; then
+        melde "LUCAVIS-TEST xwd rot bytes=$(stat -c %s -- "$ordner/xwd-rot.xwd" 2>/dev/null || echo 0)"
+    else
+        melde "LUCAVIS-TEST xwd rot scheitert"
+    fi
+fi
+
+# 5. Framebuffer jetzt. Dieselbe Groesse wie in lucavis-framebuffer-marke.
+if [ -r /dev/fb0 ]; then
+    if dd if=/dev/fb0 of="$ordner/fb-rot.raw" bs=1M count=8 conv=noerror,sync 2>/dev/null; then
+        virtual="unbekannt"
+        bpp="unbekannt"
+        [ -r /sys/class/graphics/fb0/virtual_size ] && virtual="$(cat /sys/class/graphics/fb0/virtual_size 2>/dev/null)"
+        [ -r /sys/class/graphics/fb0/bits_per_pixel ] && bpp="$(cat /sys/class/graphics/fb0/bits_per_pixel 2>/dev/null)"
+        printf 'name=%s\nvirtual_size=%s\nbits_per_pixel=%s\nbytes=%s\n' \
+            "rot" "$virtual" "$bpp" \
+            "$(stat -c %s -- "$ordner/fb-rot.raw" 2>/dev/null || echo 0)" >"$ordner/fb-rot.info"
+        melde "LUCAVIS-TEST fb rot bytes=$(stat -c %s -- "$ordner/fb-rot.raw" 2>/dev/null || echo 0)"
+    else
+        melde "LUCAVIS-TEST fb rot scheitert"
+    fi
+else
+    melde "LUCAVIS-TEST fb rot: /dev/fb0 nicht lesbar"
+fi
+
+# Wurzel wieder dunkel, damit der Desktop-Test danach nicht rot ist.
+command -v xsetroot >/dev/null 2>&1 && xsetroot -solid black 2>/dev/null || true
+
+# Beide xwd-Abzuege und der Framebuffer-Abzug sofort auf die Bild-Platte.
+ablegen "$ordner/xwd-vorher.xwd" "$ordner/xwd-rot.xwd" "$ordner/fb-rot.raw" \
+    "$ordner/fb-rot.info"
+
+# 6. Fenster-Zurueck an einem echten Fenster messen.
+{
+    if ! command -v xdotool >/dev/null 2>&1; then
+        echo "FENSTERTEST nein grund=kein xdotool"
+    elif ! command -v xmessage >/dev/null 2>&1; then
+        echo "FENSTERTEST nein grund=kein xmessage"
+    else
+        xmessage -name LucavisFenstertest -geometry 420x260+120+90 "Fenstertest" >/dev/null 2>&1 &
+        pid=$!
+        sleep 4
+        # Lauf 25: xdotool search fand das Fenster nicht, obwohl es da war.
+        # Darum zuerst der Fensterbaum von xwininfo, dann xdotool als Zusatz.
+        fenster_id() {
+            if command -v xwininfo >/dev/null 2>&1; then
+                xwininfo -root -tree 2>/dev/null \
+                    | grep -i 'fenstertest\|xmessage' | head -n1 | awk '{print $1}'
+            fi
+        }
+        id="$(fenster_id)"
+        if [ -z "$id" ]; then
+            id="$(xdotool search --class xmessage 2>/dev/null | head -n1)"
+        fi
+        if [ -z "$id" ]; then
+            echo "FENSTERTEST nein grund=kein fenster"
+            echo "FENSTERTEST baum $(xwininfo -root -tree 2>/dev/null | wc -l) Zeilen"
+        else
+            vorher="$(xdotool getwindowgeometry --shell "$id" 2>/dev/null | tr '\n' ' ')"
+            [ -n "$vorher" ] || vorher="$(xwininfo -id "$id" 2>/dev/null | grep -E 'Absolute|Width|Height' | tr '\n' ' ')"
+            echo "FENSTERTEST kennung $id"
+            echo "FENSTERTEST vorher $vorher"
+
+            # Runde 26: der Beobachter soll die Position mitschreiben. Laeuft
+            # er nicht (Autostart fehlt), startet ihn der Aufruf hier selbst.
+            if command -v lucavis-fenster-zurueck >/dev/null 2>&1; then
+                if ! lucavis-fenster-zurueck --positionen 2>/dev/null | grep -q "kennung=$id "; then
+                    lucavis-fenster-zurueck --beobachten >/dev/null 2>&1 &
+                    sleep 5
+                fi
+                i=0
+                while [ "$i" -lt 10 ]; do
+                    if lucavis-fenster-zurueck --positionen 2>/dev/null | grep -q "kennung=$id "; then
+                        break
+                    fi
+                    sleep 3
+                    i=$((i + 1))
+                done
+                echo "FENSTERTEST merker $(lucavis-fenster-zurueck --positionen 2>&1 | grep "$id" | head -n1)"
+                # Verschieben und zurueckholen: 120/90 -> 500/300 -> 120/90.
+                xdotool windowmove "$id" 500 300 2>/dev/null || true
+                i=0
+                while [ "$i" -lt 10 ]; do
+                    if lucavis-fenster-zurueck --positionen 2>/dev/null | grep -q "kennung=$id x=500 y=300"; then
+                        break
+                    fi
+                    sleep 2
+                    i=$((i + 1))
+                done
+                echo "FENSTERTEST verschoben $(lucavis-fenster-zurueck --positionen 2>&1 | grep "$id" | head -n1)"
+                echo "FENSTERTEST position $(lucavis-fenster-zurueck --zurueck-position 2>&1 | grep "$id" | head -n1)"
+                sleep 2
+                zurueck="$(xdotool getwindowgeometry --shell "$id" 2>/dev/null | tr '\n' ' ')"
+                echo "FENSTERTEST position nachher $zurueck"
+                case "$zurueck" in
+                    *"X=120 Y=90"*) echo "FENSTERTEST position ergebnis=ok" ;;
+                    *) echo "FENSTERTEST position ergebnis=nein" ;;
+                esac
+                kill "$pid" 2>/dev/null || true
+            else
+                echo "FENSTERTEST nein grund=kein lucavis-fenster-zurueck"
+            fi
+            sleep 3
+            if command -v lucavis-fenster-zurueck >/dev/null 2>&1; then
+                echo "FENSTERTEST zurueck $(lucavis-fenster-zurueck 2>&1 | tail -n1)"
+            else
+                echo "FENSTERTEST nein grund=kein lucavis-fenster-zurueck"
+            fi
+            sleep 4
+            neu="$(fenster_id)"
+            if [ -n "$neu" ]; then
+                nachher="$(xdotool getwindowgeometry --shell "$neu" 2>/dev/null | tr '\n' ' ')"
+                [ -n "$nachher" ] || nachher="$(xwininfo -id "$neu" 2>/dev/null | grep -E 'Absolute|Width|Height' | tr '\n' ' ')"
+                echo "FENSTERTEST nachher $nachher"
+            else
+                echo "FENSTERTEST nein grund=kein fenster nachher"
+            fi
+        fi
+    fi
+} >"$ordner/fenster.txt" 2>&1
+while IFS= read -r zeile; do
+    melde "LUCAVIS-$zeile"
+done <"$ordner/fenster.txt"
+
+# Ergebnis des Fenstertests als letzte Datei auf die Platte.
+ablegen "$ordner/fenster.txt"
+
+# Runde 27: Der rote Test hat den Grund uebermalt. Jetzt kommt der Hintergrund
+# zurueck, und der Boot-Test nimmt danach den VNC-Abzug und zaehlt die Farben.
+if command -v lucavis-hintergrund-setzen >/dev/null 2>&1; then
+    lucavis-hintergrund-setzen 2>&1 | while IFS= read -r zeile; do
+        melde "LUCAVIS-$zeile"
+    done
+fi
+sleep 4
+
+# Runde 28: Die beiden neuen Alltags-Werkzeuge in der laufenden Sitzung pruefen.
+# Das Foto muss als PNG auf der Platte landen, das Nachtlicht das Gamma aendern.
+melde "LUCAVIS-TEST runde=28"
+if command -v lucavis-foto >/dev/null 2>&1; then
+    lucavis-foto --still --ohne-meldung --ordner "$ordner/fotos" 2>&1 \
+        | while IFS= read -r zeile; do melde "LUCAVIS-$zeile"; done
+    for foto in "$ordner"/fotos/*.png; do
+        [ -f "$foto" ] || continue
+        ablegen "$foto"
+    done
+else
+    melde "LUCAVIS-FOTO nein grund=kein lucavis-foto"
+fi
+if command -v lucavis-nachtlicht >/dev/null 2>&1; then
+    lucavis-nachtlicht --an --staerke 60 2>&1 \
+        | while IFS= read -r zeile; do melde "LUCAVIS-$zeile"; done
+    if command -v xrandr >/dev/null 2>&1; then
+        melde "LUCAVIS-NACHTLICHT gamma $(xrandr --verbose 2>/dev/null \
+            | grep -m2 'Gamma:' | tr '\n' '|')"
+    fi
+    lucavis-nachtlicht --aus 2>&1 \
+        | while IFS= read -r zeile; do melde "LUCAVIS-$zeile"; done
+else
+    melde "LUCAVIS-NACHTLICHT nein grund=kein lucavis-nachtlicht"
+fi
+
+melde "LUCAVIS-TEST fertig"
+exit 0

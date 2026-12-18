@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Holt das zuletzt geschlossene Fenster zurueck (Super+Shift+T)."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_ui.fenster import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

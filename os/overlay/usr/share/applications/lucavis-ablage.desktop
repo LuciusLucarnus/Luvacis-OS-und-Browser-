@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Ablage
+Comment=Dateien und Text kurz ablegen. Nur fuer die Sitzung.
+Comment[en]=Drop files and text for a moment. This session only.
+Exec=lucavis-ablage
+Icon=lucavis-ablage
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Ablage;Datei;Zwischenablage;EVE;Drop;
+StartupNotify=true
+StartupWMClass=lucavis-ablage
+Hidden=false

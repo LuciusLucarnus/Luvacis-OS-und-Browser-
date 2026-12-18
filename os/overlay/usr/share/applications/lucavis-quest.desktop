@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Quest
+GenericName=Web-App
+Comment=Quest: installiertes Paket oder Web-App. Anmeldung in Quest ist noetig.
+Comment[en]=Quest: installed package or web app. A Quest login is required.
+Exec=lucavis-quest
+Icon=lucavis-quest
+Terminal=false
+Categories=Network;Utility;
+Keywords=Quest;Web;Aufgaben;
+StartupNotify=true
+StartupWMClass=lucavis-quest
+Hidden=false

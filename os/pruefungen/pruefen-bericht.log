@@ -1,0 +1,55 @@
+
+==> bash -n fuer alle Skripte
+  os/scripts/bericht.sh
+  os/scripts/boot-pruefen.sh
+  os/scripts/boot-test.sh
+  os/scripts/browser-tausch-pruefen.sh
+  os/scripts/build.sh
+  os/scripts/neutralen-browser-ersetzen.sh
+  os/scripts/pruefen.sh
+  os/overlay/usr/local/share/lucavis/pakete/quest-installieren.sh
+
+==> Shellcheck
+  shellcheck fehlt. Uebersprungen.
+
+==> Python-Syntax
+
+==> Unit-Tests der Apps
+.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................../usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......................os/tests/test_eve_einrichten_ui.py:79: ResourceWarning: unclosed file <_io.TextIOWrapper name='os/overlay/usr/local/lib/lucavis/lucavis_ui/eve_einrichten.py' mode='r' encoding='utf-8'>
+  quelle = open(fenster.__file__, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.os/tests/test_eve_einrichten_ui.py:68: ResourceWarning: unclosed file <_io.TextIOWrapper name='os/overlay/usr/local/lib/lucavis/lucavis_ui/eve_einrichten.py' mode='r' encoding='utf-8'>
+  quelle = open(fenster.__file__, encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.os/tests/test_eve_einrichten_ui.py:63: ResourceWarning: unclosed file <_io.TextIOWrapper name='os/overlay/usr/local/lib/lucavis/lucavis_ui/eve_einrichten.py' mode='r' encoding='utf-8'>
+  text = (fenster.__file__ and open(fenster.__file__, encoding="utf-8").read()) or ""
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.os/tests/test_eve_einrichten_ui.py:88: ResourceWarning: unclosed file <_io.TextIOWrapper name='os/overlay/usr/local/lib/lucavis/lucavis_ui/eve.py' mode='r' encoding='utf-8'>
+  ).read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.................................................................................................................................................................................................................................................................................................................................Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-kreativ --liste, --status, --studio, --json
+...........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................Zettel 'z9' gibt es nicht.
+.........................................................................................Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-zwischenablage --liste, --json, --status
+.Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-zwischenablage --liste, --json, --status
+.....
+----------------------------------------------------------------------
+Ran 1584 tests in 15.531s
+
+OK
+
+==> YAML des Workflows
+  yamllint fehlt. Uebersprungen.
+
+==> GitHub-Workflow mit actionlint
+  actionlint fehlt. Uebersprungen. Der Test tests/test_iso_workflow.py prueft die Struktur.
+
+Alle Pruefungen sind gruen.

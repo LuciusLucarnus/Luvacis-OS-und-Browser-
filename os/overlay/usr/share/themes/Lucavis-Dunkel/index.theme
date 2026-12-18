@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Lucavis-Dunkel
+Comment=Lucavis Theme, dunkel
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Lucavis-Dunkel
+MetacityTheme=Default
+IconTheme=Lucavis
+CursorTheme=Adwaita
+ButtonLayout=minimize,maximize,close

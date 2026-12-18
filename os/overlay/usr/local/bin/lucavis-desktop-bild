@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Schreibt ein PNG vom X-Wurzelfenster.
+
+Nur fuer den Boot-Test: QEMU ohne Bildschirm liefert seit Runde 10 ein
+schwarzes Bild (screendump). Diese Datei liest den Bildschirm von innen, mit
+Gdk, und legt das Ergebnis als PNG ab. Gibt es kein X oder kein Gdk, endet
+das Programm mit Exit 1 und einem Satz auf stderr.
+"""
+
+from __future__ import annotations
+
+import sys
+
+
+def bild_schreiben(ziel: str) -> tuple[bool, str]:
+    try:
+        import gi
+
+        gi.require_version("Gdk", "3.0")
+        from gi.repository import Gdk
+    except (ImportError, ValueError) as fehler:
+        return False, f"Gdk fehlt: {fehler}"
+    try:
+        fenster = Gdk.get_default_root_window()
+        if fenster is None:
+            return False, "kein Wurzelfenster (DISPLAY fehlt?)"
+        breite = fenster.get_width()
+        hoehe = fenster.get_height()
+        if breite <= 0 or hoehe <= 0:
+            return False, f"Fenster ist leer ({breite}x{hoehe})"
+        pixbuf = Gdk.pixbuf_get_from_window(fenster, 0, 0, breite, hoehe)
+        if pixbuf is None:
+            return False, "Gdk liefert kein Bild"
+        pixbuf.savev(ziel, "png", [], [])
+    except (OSError, AttributeError) as fehler:
+        return False, f"Bild schreiben ist gescheitert: {fehler}"
+    return True, f"{breite}x{hoehe} nach {ziel}"
+
+
+def main() -> int:
+    ziel = sys.argv[1] if len(sys.argv) > 1 else ""
+    if not ziel:
+        print("Aufruf: lucavis-desktop-bild ZIEL.png", file=sys.stderr)
+        return 2
+    ok, text = bild_schreiben(ziel)
+    if not ok:
+        print(text, file=sys.stderr)
+        return 1
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

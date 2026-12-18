@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fenster-Beobachter
+Comment=Merkt sich Fensterpositionen fuer Fenster-Zurueck
+Exec=/usr/local/bin/lucavis-fenster-zurueck --beobachten
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Systembereich der Taskleiste: WLAN, Lautstaerke, Benachrichtigungen."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_cli.systembereich import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

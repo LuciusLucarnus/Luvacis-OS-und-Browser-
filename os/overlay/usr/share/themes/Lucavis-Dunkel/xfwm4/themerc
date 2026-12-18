@@ -1,0 +1,16 @@
+# Lucavis-Dunkel: Fensterrahmen und Knoepfe (Runde 29).
+# Windows-nahe Ordnung: Menue links, Minimieren/Maximieren/Schliessen rechts.
+active_text_color=#EEF1F5
+inactive_text_color=#8291A6
+title_alignment=center
+title_full_width=true
+title_shadow_active=false
+title_shadow_inactive=false
+title_horizontal_offset=0
+title_vertical_offset_active=1
+title_vertical_offset_inactive=1
+button_offset=0
+button_spacing=0
+button_layout=|HMC
+show_app_icon=false
+frame_border_top=0

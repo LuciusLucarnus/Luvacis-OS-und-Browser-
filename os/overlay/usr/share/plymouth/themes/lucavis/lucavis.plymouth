@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Lucavis
+Description=Lucavis Boot-Splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/lucavis
+ScriptFile=/usr/share/plymouth/themes/lucavis/lucavis.script

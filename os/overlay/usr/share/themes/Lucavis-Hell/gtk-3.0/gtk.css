@@ -1,0 +1,129 @@
+/* Lucavis-Hell: Farben, Taskleiste, Fenster und Menues (Runde 29). */
+
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+@define-color theme_bg_color #f4f6fa;
+@define-color theme_fg_color #16202f;
+@define-color theme_base_color #ffffff;
+@define-color theme_selected_bg_color #dbe4f0;
+@define-color theme_selected_fg_color #16202f;
+@define-color accent_bg_color #e63e4a;
+@define-color accent_color #e63e4a;
+@define-color lucavis_accent #e63e4a;
+
+headerbar,
+.titlebar {
+  background-image: linear-gradient(to bottom, #ffffff, #e7ecf4);
+  border-color: #9aa8bc;
+  color: #16202f;
+}
+
+button {
+  border-radius: 6px;
+}
+
+entry,
+combobox,
+spinbutton {
+  border-radius: 6px;
+}
+
+.view:selected,
+treeview.view:selected,
+list row:selected {
+  background-color: @theme_selected_bg_color;
+  color: #16202f;
+}
+
+menu,
+.menu,
+.context-menu,
+popover.background {
+  background-color: #ffffff;
+  color: #16202f;
+  border: 1px solid #b7c2d3;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover {
+  background-color: #e3eaf4;
+  color: #16202f;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled {
+  color: #7f8ca0;
+}
+
+tooltip {
+  background-color: #1c2535;
+  color: #eef1f5;
+  border: 1px solid #33425a;
+}
+
+#XfcePanelWindow,
+.xfce4-panel {
+  background-color: #e9eef6;
+  border-top: 1px solid #b7c2d3;
+  color: #16202f;
+}
+
+#XfcePanelWindow button,
+.xfce4-panel button {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: #2a3648;
+  padding: 2px 6px;
+}
+
+#XfcePanelWindow button:hover,
+.xfce4-panel button:hover {
+  background-color: #d8e0ec;
+  color: #16202f;
+}
+
+.tasklist-button {
+  border-radius: 0;
+  padding: 2px 8px;
+}
+
+.tasklist-button:hover {
+  background-color: #d8e0ec;
+}
+
+.tasklist-button:checked {
+  background-color: #cfd9e8;
+  color: #16202f;
+  box-shadow: inset 0 -3px #e63e4a;
+}
+
+.startmenue {
+  background-color: #f4f6fa;
+  color: #16202f;
+  border: 1px solid #b7c2d3;
+}
+
+.startmenue entry {
+  background-color: #ffffff;
+  color: #16202f;
+  border: 1px solid #b7c2d3;
+}
+
+.startmenue button {
+  background-color: transparent;
+  color: #16202f;
+  border: none;
+  border-radius: 6px;
+}
+
+.startmenue button:hover {
+  background-color: #dbe4f0;
+}
+
+.startmenue .startmenue-leiste {
+  background-color: #e9eef6;
+  border-top: 1px solid #b7c2d3;
+}

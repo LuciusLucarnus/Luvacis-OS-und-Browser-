@@ -1,0 +1,119 @@
+#!/bin/sh
+# Schreibt Beweise in das Journal, sobald die XFCE-Sitzung steht.
+#
+# Nur fuer Tests: der Boot-Test in QEMU schickt das Journal per
+# systemd.journald.forward_to_console=1 auf die serielle Konsole. Ohne diese
+# Option landen die Zeilen nur im Journal (harmlos).
+#
+# Zwei Zeilen:
+#   LUCAVIS-SITZUNG-OK  die Sitzung laeuft (Autostart wurde ausgefuehrt)
+#   LUCAVIS-DESKTOP     X antwortet, Fenstermanager und Fenster sind da
+#
+# Der direkte Weg ueber /dev/ttyS0 geht als normaler Nutzer nicht: die
+# Konsole gehoert root:tty mit Modus 0620. Darum ist logger der Hauptweg.
+set -u
+
+marke="LUCAVIS-SITZUNG-OK"
+zeit="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+user="${USER:-$(id -un 2>/dev/null || echo unbekannt)}"
+
+melde() {
+    if command -v logger >/dev/null 2>&1; then
+        logger -t lucavis-sitzung "$*" 2>/dev/null || true
+    fi
+}
+
+melde "$marke $zeit user=$user"
+
+# Welche Kernel-Zeile wirkt wirklich? Ohne diese Zeile ist ein stummer
+# serieller Port nicht von einer falschen Kernel-Zeile zu unterscheiden.
+if [ -r /proc/cmdline ]; then
+    melde "LUCAVIS-CMDLINE $(tr '\n' ' ' </proc/cmdline 2>/dev/null)"
+fi
+
+# Zweiter Weg ohne serielle Konsole: die Marke in die eigene Sitzung schreiben.
+printf '%s %s\n' "$marke" "$zeit" >>"${HOME:-/tmp}/.lucavis-sitzung" 2>/dev/null || true
+
+# Dritter Weg, falls die Konsole doch schreibbar ist.
+if [ -w /dev/ttyS0 ]; then
+    printf '%s %s user=%s\n' "$marke" "$zeit" "$user" >/dev/ttyS0 2>/dev/null || true
+fi
+
+# Kurz warten: Panel und Fenstermanager starten nach dieser Datei. In QEMU
+# ohne KVM dauert das lange, darum bis zu 120 s in Stufen pruefen.
+i=0
+while [ "$i" -lt 24 ]; do
+    sleep 5
+    i=$((i + 1))
+    if command -v xdpyinfo >/dev/null 2>&1 && xdpyinfo >/dev/null 2>&1; then
+        break
+    fi
+done
+
+if command -v xdpyinfo >/dev/null 2>&1 && xdpyinfo >/dev/null 2>&1; then
+    aufloesung="$(xdpyinfo 2>/dev/null | sed -n 's/^ *dimensions: *//p' | head -n1)"
+    fenster="$(xwininfo -root -children 2>/dev/null | grep -c '^ *0x' || true)"
+    wm_id="$(xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | sed -n 's/.*# //p')"
+    wm_name=""
+    if [ -n "$wm_id" ] && command -v xprop >/dev/null 2>&1; then
+        wm_name="$(xprop -id "$wm_id" _NET_WM_NAME 2>/dev/null | sed -n 's/^[^=]*= *//p')"
+    fi
+    # Welche Programme der Sitzung laufen wirklich? Ohne xfwm4 fehlt der
+    # Fenstermanager, und das erklaert ein leeres Bild ohne Rahmen.
+    programme=""
+    for name in xfwm4 xfdesktop xfce4-panel xfsettingsd; do
+        if pgrep -x "$name" >/dev/null 2>&1; then
+            programme="$programme $name"
+        fi
+    done
+    # Runde 27: Der Hintergrund liegt als PNG im ISO. Das Programm setzt ihn
+    # fuer jeden Ausgang, den xrandr kennt, und meldet HINTERGRUND monitore=N.
+    if command -v lucavis-hintergrund-setzen >/dev/null 2>&1; then
+        # Jede Zeile ins Journal: so stehen auch die gesetzten Werte im Log.
+        lucavis-hintergrund-setzen 2>&1 | while IFS= read -r zeile; do
+            melde "LUCAVIS-$zeile"
+        done
+    fi
+    melde "LUCAVIS-DESKTOP user=$user aufloesung=${aufloesung:-unbekannt} wm=${wm_name:-keiner} fenster=${fenster:-0} programme=${programme# }"
+    if [ -w /dev/ttyS0 ]; then
+        printf 'LUCAVIS-DESKTOP aufloesung=%s wm=%s fenster=%s programme=%s\n' \
+            "${aufloesung:-unbekannt}" "${wm_name:-keiner}" "${fenster:-0}" "${programme# }" \
+            >/dev/ttyS0 2>/dev/null || true
+    fi
+else
+    melde "LUCAVIS-DESKTOP fehlt: xdpyinfo antwortet nicht (DISPLAY=${DISPLAY:-leer})"
+fi
+
+# Bild der Sitzung ohne QEMU-Screenshot: Gdk liest das Wurzelfenster und
+# schreibt ein PNG. Der Boot-Test haengt dafuer eine kleine FAT-Platte an
+# (/dev/vda); mit sudo landet das Bild dort und der Runner holt es ab.
+bild="${HOME:-/tmp}/lucavis-desktop.png"
+melde "LUCAVIS-BILD start: $bild"
+if command -v lucavis-desktop-bild >/dev/null 2>&1 \
+    && timeout 60 lucavis-desktop-bild "$bild" 2>/dev/null
+then
+    melde "LUCAVIS-BILD geschrieben: $bild"
+    if [ -b /dev/vda ]; then
+        if sudo -n true 2>/dev/null; then
+            ziel="/mnt/lucavis-bild-sitzung"
+            sudo -n mkdir -p "$ziel" 2>/dev/null || true
+            sudo -n modprobe vfat 2>/dev/null || true
+            if sudo -n mount -t vfat -o rw /dev/vda "$ziel" 2>/dev/null; then
+                if sudo -n cp -- "$bild" "$ziel/desktop.png" 2>/dev/null; then
+                    melde "LUCAVIS-BILD kopiert nach /dev/vda"
+                else
+                    melde "LUCAVIS-BILD Kopie auf /dev/vda scheitert"
+                fi
+                sudo -n umount "$ziel" 2>/dev/null || true
+            else
+                melde "LUCAVIS-BILD /dev/vda laesst sich nicht einhaengen"
+            fi
+        else
+            melde "LUCAVIS-BILD kein sudo ohne Passwort"
+        fi
+    else
+        melde "LUCAVIS-BILD keine Platte /dev/vda"
+    fi
+else
+    melde "LUCAVIS-BILD fehlt: lucavis-desktop-bild Exit $?"
+fi

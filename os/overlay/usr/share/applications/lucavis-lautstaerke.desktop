@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lautstaerke
+Comment=Lautstaerke auf diesem Rechner stellen
+Exec=lucavis-systembereich lautstaerke
+Icon=lucavis-lautstaerke
+Terminal=false
+Categories=System;Audio;
+Keywords=Lautstaerke;Ton;Volume;Stumm;
+StartupNotify=false
+NoDisplay=true
+Hidden=false

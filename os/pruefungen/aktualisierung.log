@@ -1,0 +1,25 @@
+# Aktualisierung, echter Lauf am 09.12.2026
+# apt-get ist ein Stub (/tmp/fakeapt/apt-get), der Code ist der echte.
+
+## pruefen
+3 Aktualisierungen verfuegbar.
+Quellen: Debian
+  libssl3: 3.0.11-1~deb12u2 -> 3.0.11-1~deb12u2+deb12u1 (Debian)
+  libc6: 2.36-9+deb12u4 -> 2.36-9+deb12u7 (Debian)
+  quest: 0.8.11-89 -> 0.8.12-1 (Quest)
+Zuletzt geprueft am 09.12.2026 04:20: 3 Aktualisierungen verfuegbar.
+Exit: 0
+
+## installieren ohne --bestaetigen
+3 Aktualisierungen verfuegbar.
+Nichts installiert. Fuer die Installation: --bestaetigen
+Exit: 2
+
+## installieren mit --bestaetigen (ohne root)
+apt-get endet mit Code 1: sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+Zuletzt installiert am 09.12.2026 04:20: apt-get endet mit Code 1: sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+Exit: 1
+
+## gespeicherter Stand
+Zuletzt installiert am 09.12.2026 04:20: apt-get endet mit Code 1: sudo: The "no new privileges" flag is set, which prevents sudo from running as root.
+vorher pruefen am 09.12.2026 04:20: ok, 3 Pakete

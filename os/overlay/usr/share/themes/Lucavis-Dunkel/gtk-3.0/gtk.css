@@ -1,0 +1,156 @@
+/* Lucavis-Dunkel: Farben, Taskleiste, Fenster und Menues (Runde 29).
+   Formen und Bedienelemente kommen weiter von Adwaita. Palette:
+   dunkler Grund, Off-White, Rot #E63E4A als sparsamer Akzent. */
+
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #10151f;
+@define-color theme_fg_color #eef1f5;
+@define-color theme_base_color #0b1018;
+@define-color theme_selected_bg_color #2c3b55;
+@define-color theme_selected_fg_color #eef1f5;
+@define-color accent_bg_color #e63e4a;
+@define-color accent_color #e63e4a;
+@define-color lucavis_accent #e63e4a;
+@define-color lucavis_grund #1c2535;
+@define-color lucavis_rand #33425a;
+
+headerbar,
+.titlebar {
+  background-image: linear-gradient(to bottom, #202b3d, #1a2333);
+  border-color: #0a0f18;
+  color: #eef1f5;
+}
+
+button {
+  border-radius: 6px;
+}
+
+entry,
+combobox,
+spinbutton {
+  border-radius: 6px;
+}
+
+.view:selected,
+treeview.view:selected,
+list row:selected {
+  background-color: @theme_selected_bg_color;
+  color: #eef1f5;
+}
+
+/* Kontextmenues und Popups: dunkel und gut lesbar. */
+menu,
+.menu,
+.context-menu,
+popover.background {
+  background-color: #151d2a;
+  color: #eef1f5;
+  border: 1px solid #33425a;
+}
+
+menu menuitem,
+.menu menuitem {
+  color: #eef1f5;
+  padding: 5px 8px;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover {
+  background-color: #26344a;
+  color: #eef1f5;
+}
+
+menu menuitem:disabled,
+.menu menuitem:disabled {
+  color: #6f7e94;
+}
+
+tooltip {
+  background-color: #1c2535;
+  color: #eef1f5;
+  border: 1px solid #33425a;
+}
+
+/* Taskleiste unten: dunkler Streifen, klare Knopfe. */
+#XfcePanelWindow,
+.xfce4-panel {
+  background-color: #111824;
+  border-top: 1px solid #2a364a;
+  color: #eef1f5;
+}
+
+#XfcePanelWindow button,
+.xfce4-panel button {
+  background-image: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: #c7d0dc;
+  padding: 2px 6px;
+}
+
+#XfcePanelWindow button:hover,
+.xfce4-panel button:hover {
+  background-color: #1c2638;
+  color: #eef1f5;
+}
+
+/* Laufende Fenster: das aktive Fenster traegt eine rote Linie unten. */
+.tasklist-button {
+  border-radius: 0;
+  padding: 2px 8px;
+  color: #c7d0dc;
+}
+
+.tasklist-button:hover {
+  background-color: #1c2638;
+}
+
+.tasklist-button:checked {
+  background-color: #24324a;
+  color: #eef1f5;
+  box-shadow: inset 0 -3px #e63e4a;
+}
+
+#XfcePanelWindow .clock,
+.xfce4-panel .clock {
+  color: #eef1f5;
+  padding: 0 8px;
+}
+
+/* Eigenes Startmenue (lucavis-startmenue). */
+.startmenue {
+  background-color: #111824;
+  color: #eef1f5;
+  border: 1px solid #33425a;
+}
+
+.startmenue entry {
+  background-color: #1c2535;
+  color: #eef1f5;
+  border: 1px solid #33425a;
+}
+
+.startmenue .startmenue-titel {
+  color: #93a2b8;
+  font-weight: bold;
+  padding: 6px 4px 2px 4px;
+}
+
+.startmenue button {
+  background-color: transparent;
+  color: #eef1f5;
+  border: none;
+  border-radius: 6px;
+}
+
+.startmenue button:hover {
+  background-color: #24324a;
+}
+
+.startmenue .startmenue-leiste {
+  background-color: #0d131d;
+  border-top: 1px solid #2a364a;
+}

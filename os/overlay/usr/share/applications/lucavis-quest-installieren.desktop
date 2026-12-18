@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Quest installieren
+Comment=Installiert das mitgelieferte Quest-Paket (fragt nach dem Passwort)
+Exec=bash /usr/local/share/lucavis/pakete/quest-installieren.sh
+Icon=lucavis-quest
+Terminal=true
+Categories=System;Settings;
+Keywords=Quest;Installieren;Paket;

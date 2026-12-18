@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=EVE einrichten
+Comment=EVE mit Ollama oder einem eigenen Endpoint einrichten. Schritt fuer Schritt.
+Comment[en]=Set up EVE with Ollama or your own endpoint. Step by step.
+Exec=lucavis-eve-einrichten
+Icon=lucavis-eve
+Terminal=false
+Categories=Utility;Office;GTK;
+Keywords=EVE;einrichten;Ollama;Modell;Setup;
+StartupNotify=true
+StartupWMClass=lucavis-eve-einrichten
+Hidden=false

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lucavis Sitzung wiederherstellen
+Comment=Oeffnet beim Anmelden die zuletzt sauber gemerkte Sitzung im aktuellen Profil.
+Exec=lucavis-sitzung --wiederherstellen --automatisch
+Icon=lucavis-sitzung
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

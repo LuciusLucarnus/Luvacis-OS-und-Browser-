@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Startet Quest als Web-App im Browserfenster."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_cli.quest import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

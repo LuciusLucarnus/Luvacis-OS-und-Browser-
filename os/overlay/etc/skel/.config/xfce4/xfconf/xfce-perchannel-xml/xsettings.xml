@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Lucavis-Dunkel"/>
+    <property name="IconThemeName" type="string" value="Lucavis"/>
+  </property>
+  <property name="Xft" type="empty">
+    <property name="DPI" type="int" value="96"/>
+    <property name="Antialias" type="int" value="1"/>
+    <property name="HintStyle" type="string" value="hintslight"/>
+    <property name="RGBA" type="int" value="1"/>
+  </property>
+  <property name="Gtk" type="empty">
+    <property name="FontName" type="string" value="Noto Sans 10"/>
+    <!-- Runde 29: Windows-nahe Ordnung der Fensterknoepfe. -->
+    <property name="DecorationLayout" type="string" value="minimize,maximize,close"/>
+  </property>
+</channel>

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lucavis-Suche
+Name[en]=Lucavis Search
+Comment=Programme, Einstellungen, Aufgaben, Dateien und Aktionen finden. Ohne Netzwerk.
+Comment[en]=Find programs, settings, tasks, files and actions. No network.
+Exec=lucavis-suche
+Icon=lucavis-suche
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Suche;Suchen;Finden;Launcher;Search;Strg;Leertaste;
+StartupNotify=true
+StartupWMClass=lucavis-suche
+Hidden=false

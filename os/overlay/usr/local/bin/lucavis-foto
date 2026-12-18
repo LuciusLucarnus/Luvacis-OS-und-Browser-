@@ -1,0 +1,106 @@
+#!/usr/bin/python3
+"""Bildschirmfoto: Druck fuer alles, Alt+Druck fuer das aktive Fenster.
+
+Runde 28. Es braucht nur, was im ISO ist: ``xwd`` macht den Abzug
+(Paket x11-apps), ``xdotool`` nennt das aktive Fenster, ``xmessage`` zeigt
+die Meldung. Umgewandelt wird mit reiner Standardbibliothek.
+
+Das Bild landet in ~/Bilder mit Zeitstempel im Namen.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_core import foto  # noqa: E402
+
+
+def laufen(befehl: list[str]) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(befehl, capture_output=True, text=True, check=False)
+
+
+def aktives_fenster() -> str:
+    """Kennung des aktiven Fensters, sonst ein leerer Text."""
+    ergebnis = laufen(["xdotool", "getactivewindow"])
+    return ergebnis.stdout.strip() if ergebnis.returncode == 0 else ""
+
+
+def abzug(fenster_id: str = "") -> bytes:
+    """Holt ein XWD von X. Ohne Kennung den ganzen Bildschirm."""
+    with tempfile.NamedTemporaryFile(suffix=".xwd", delete=False) as datei:
+        zwischen = Path(datei.name)
+    try:
+        befehl = ["xwd", "-silent", "-out", str(zwischen)]
+        befehl += ["-id", fenster_id] if fenster_id else ["-root"]
+        ergebnis = laufen(befehl)
+        if ergebnis.returncode != 0 or not zwischen.is_file() or zwischen.stat().st_size == 0:
+            grund = (ergebnis.stderr or "xwd lieferte nichts").strip().splitlines()
+            raise foto.FotoFehler(f"xwd scheitert: {grund[0] if grund else 'ohne Meldung'}")
+        return zwischen.read_bytes()
+    finally:
+        zwischen.unlink(missing_ok=True)
+
+
+def melden(text: str) -> None:
+    """Kurze Einblendung. Ohne xmessage geht es ohne Meldung weiter."""
+    if not os.environ.get("DISPLAY"):
+        return
+    try:
+        subprocess.Popen(  # noqa: S603 -- fester Befehl, keine Eingabe darin
+            ["xmessage", "-timeout", "2", "-center", text],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except OSError:
+        pass
+
+
+def main(argv: list[str] | None = None) -> int:
+    taster = argparse.ArgumentParser(
+        description="Bildschirmfoto nach ~/Bilder (Druck: alles, Alt+Druck: Fenster)"
+    )
+    taster.add_argument("--fenster", action="store_true", help="nur das aktive Fenster")
+    taster.add_argument("--ordner", help="Zielordner statt ~/Bilder")
+    taster.add_argument("--ohne-meldung", action="store_true", help="keine Einblendung")
+    taster.add_argument("--still", action="store_true", help="nur die FOTO-Zeile")
+    args = taster.parse_args(argv)
+
+    if not os.environ.get("DISPLAY"):
+        print("FOTO nein grund=kein bildschirm (DISPLAY fehlt)")
+        return 2
+
+    fenster_id = ""
+    if args.fenster:
+        fenster_id = aktives_fenster()
+        if not fenster_id:
+            print("FOTO nein grund=kein aktives fenster")
+            return 3
+
+    ordner = Path(args.ordner).expanduser() if args.ordner else foto.ordner_waehlen()
+    try:
+        daten = abzug(fenster_id)
+        ziel = foto.foto_speichern(daten, ordner, time.time(), fenster=bool(fenster_id))
+    except (foto.FotoFehler, OSError) as fehler:
+        print(f"FOTO nein grund={fehler}")
+        return 1
+
+    groesse = foto.xwd_lesen(daten)
+    print(
+        f"FOTO datei={ziel} breite={groesse.breite} hoehe={groesse.hoehe} "
+        f"farben={groesse.farben()} art={'fenster' if fenster_id else 'bildschirm'}"
+    )
+    if not args.still and not args.ohne_meldung:
+        melden(f"Gespeichert als {ziel.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

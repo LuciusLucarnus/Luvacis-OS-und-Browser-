@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Quest</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <line x1="22" y1="14" x2="22" y2="48" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="22,16 44,16 38,25 44,34 22,34" fill="#E63E4A"/>
+</svg>

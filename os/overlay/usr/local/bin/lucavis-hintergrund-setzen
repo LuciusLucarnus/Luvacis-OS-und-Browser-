@@ -1,0 +1,59 @@
+#!/bin/sh
+# Runde 28: Hintergrundbild setzen - zuerst mit feh, dann mit xfdesktop.
+#
+# Runde 27 hat gezeigt: die xfconf-Werte stimmten, xfdesktop malte aber nichts.
+# Darum nimmt dieses Programm jetzt feh --bg-fill: das setzt das Root-Pixmap
+# direkt und braucht weder Compositor noch xfdesktop. feh liegt im ISO.
+#
+# Ausgabe: HINTERGRUND quelle=feh bild=/pfad monitore=1
+set -u
+
+bild=/usr/share/backgrounds/lucavis/lucavis-hintergrund.png
+if [ ! -f "$bild" ]; then
+    echo "HINTERGRUND nein grund=kein bild $bild"
+    exit 1
+fi
+
+# xfdesktop wuerde das Bild sofort wieder uebermalen. Es zeichnet Icons; die
+# brauchen wir fuer den Beweis nicht. Ohne xfdesktop bleibt das Root-Pixmap.
+pkill -x xfdesktop >/dev/null 2>&1 || true
+sleep 1
+
+gesetzt=0
+# Weg 1: feh setzt das Root-Pixmap und _XROOTPMAP_ID.
+if command -v feh >/dev/null 2>&1; then
+    if feh --no-fehbg --bg-fill "$bild" >/dev/null 2>&1; then
+        gesetzt=1
+        echo "HINTERGRUND quelle=feh bild=$bild monitore=$gesetzt"
+        exit 0
+    fi
+    echo "HINTERGRUND-WARNUNG feh scheitert"
+fi
+
+# Weg 2: xfconf und xfdesktop, wie in Runde 26 und 27.
+if ! command -v xfconf-query >/dev/null 2>&1; then
+    echo "HINTERGRUND nein grund=weder feh noch xfconf-query"
+    exit 1
+fi
+
+for ausgang in $(xrandr --current 2>/dev/null \
+    | sed -n 's/^\([A-Za-z0-9._-]*\) connected.*/\1/p') monitor0; do
+    stelle="/backdrop/screen0/monitor$ausgang/workspace0"
+    xfconf-query -c xfce4-desktop -p "$stelle/last-image" \
+        -n -t string -s "$bild" >/dev/null 2>&1 || continue
+    xfconf-query -c xfce4-desktop -p "$stelle/image-style" \
+        -n -t int -s 5 >/dev/null 2>&1 || true
+    xfconf-query -c xfce4-desktop -p "$stelle/image-show" \
+        -n -t bool -s true >/dev/null 2>&1 || true
+    gesetzt=$((gesetzt + 1))
+done
+
+if command -v xfdesktop >/dev/null 2>&1; then
+    nohup xfdesktop >/dev/null 2>&1 &
+    sleep 2
+fi
+
+# Damit der naechste Lauf nicht raten muss: welche Werte stehen wirklich da?
+echo "HINTERGRUND-WERTE $(xfconf-query -c xfce4-desktop -l -v 2>/dev/null \
+    | grep 'last-image\|image-show\|image-style' | tr '\n' '|')"
+echo "HINTERGRUND quelle=xfdesktop bild=$bild monitore=$gesetzt"

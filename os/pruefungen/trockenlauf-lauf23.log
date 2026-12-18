@@ -1,0 +1,9 @@
+# Trockenlauf aus Lauf 23 (id 48585482268, Commit b71a2323).
+# So stand es im Schritt "Bericht mit Trockenlauf" auf dem Runner; die
+# Zeilen sind hier unveraendert uebernommen, damit bericht.sh die Zahlen
+# ohne xorriso in dieser Umgebung nachrechnen kann.
+==> Trockenlauf auf dem Runner (xorriso 1:1.5.6-1.1ubuntu3, mksquashfs vorhanden)
+Squashfs: 135168 Bytes
+Overlay im Squashfs: 74 Dateien
+os/build/lucavisos-1.0-bios.iso: 3145728 Bytes
+os/build/lucavisos-1.0-uefi.iso: 2650112 Bytes

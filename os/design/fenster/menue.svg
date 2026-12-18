@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>menue</title>
+  <polyline points="20,16 20,46 44,46" fill="none" stroke="#EEF1F5" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="43" cy="22" r="5" fill="#E63E4A"/>
+</svg>

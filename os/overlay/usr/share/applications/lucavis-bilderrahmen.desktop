@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Bilderrahmen
+Comment=Eigene Fotos nach einer Ruhezeit. Nur lesen, ohne Netz.
+Comment[en]=Your own photos after an idle time. Read only, no network.
+Exec=lucavis-bilderrahmen
+Icon=lucavis-bilderrahmen
+Terminal=false
+Categories=Graphics;Utility;GTK;
+Keywords=Bilder;Fotos;Bildschirmschoner;Ruhe;Photos;Screensaver;
+StartupNotify=true
+StartupWMClass=lucavis-bilderrahmen
+Hidden=false

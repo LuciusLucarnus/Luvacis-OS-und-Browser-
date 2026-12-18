@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lucavis Bilderrahmen
+Comment=Startet den Bilderrahmen nach der Ruhezeit.
+Exec=lucavis-bilderrahmen --warten
+Icon=lucavis-bilderrahmen
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

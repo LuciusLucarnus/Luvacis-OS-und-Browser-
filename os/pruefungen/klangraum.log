@@ -1,0 +1,76 @@
+Klangraum: Laeufe am 9.12.2026 ohne Tonausgabe.
+Die Klaenge entstehen in lucavis_core.klangraum. Gehoert wurde hier nichts:
+die Umgebung hat keine Tonausgabe und keinen Abspieler.
+
+=== 1. Preset setzen (Feierabend)
+Preset: Regen ueber der Stadt.
+Preset: Regen ueber der Stadt
+Spuren: Regen 60%, Zug 25%
+Einschlaf-Timer: aus.
+
+=== 2. Eigener Mix
+Kamin: 40 Prozent.
+Nacht: 20 Prozent.
+Eigener Mix gespeichert.
+Preset: Eigener Mix
+Spuren: Regen 60%, Kamin 40%, Nacht 20%, Zug 25%
+Einschlaf-Timer: aus.
+
+=== 3. Timer 15 Minuten
+Einschlaf-Timer: 15 Minuten.
+Preset: Eigener Mix
+Spuren: Regen 60%, Kamin 40%, Nacht 20%, Zug 25%
+Einschlaf-Timer: noch 15 Minuten.
+
+=== 4. Stand als JSON
+{
+  "version": 1,
+  "pegel": {
+    "regen": 60,
+    "cafe": 0,
+    "kamin": 40,
+    "nacht": 20,
+    "zug": 25,
+    "rauschen": 0
+  },
+  "preset": "eigener",
+  "eigener_mix": {
+    "regen": 60,
+    "cafe": 0,
+    "kamin": 40,
+    "nacht": 20,
+    "zug": 25,
+    "rauschen": 0
+  },
+  "timer_minuten": 15,
+  "timer_ende": 1796791835.1405907
+}
+
+=== 5. WAV schreiben und pruefen
+3 Sekunden Regen+Zug: 132344 Bytes, erzeugt in 68 ms
+Kopf: b'RIFF' b'WAVE'
+/tmp/klangraum-regen.wav: RIFF (little-endian) data, WAVE audio, Microsoft PCM, 16 bit, mono 22050 Hz
+Kanaele: 1 Rate: 22050 Bilder: 66150
+
+=== 6. Ausblenden am Timer-Ende
+noch 300 s: Kamin 0.55, Nacht 0.25
+noch  60 s: Kamin 0.55, Nacht 0.25
+noch  30 s: Kamin 0.55, Nacht 0.25
+noch  20 s: Kamin 0.55, Nacht 0.25
+noch  10 s: Kamin 0.28, Nacht 0.12
+noch   0 s: Kamin 0.00, Nacht 0.00
+
+=== 7. Kein Abspieler vorhanden
+paplay: nicht da
+aplay: nicht da
+Befehl fuer paplay: ['paplay', '--raw', '--format=s16le', '--rate=22050', '--channels=1']
+Befehl fuer aplay: ['aplay', '-q', '-t', 'raw', '-f', 'S16_LE', '-r=22050', '-c', '1']
+
+=== 8. Arbeitsplatz blendet den Klangraum aus
+Der Klangraum ist im Arbeitsplatz ausgeblendet. Wechsle zum Feierabend, dann ist er da.
+Exit=1
+
+=== 9. Ohne GTK
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-klangraum --status
+Exit=2

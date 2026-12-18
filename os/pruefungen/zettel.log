@@ -1,0 +1,33 @@
+# Notizzettel, echter Lauf am 09.12.2026
+
+## drei Zettel anlegen
+Zettel 1 angelegt.
+Zettel z1 liegt in /tmp/heim8/zettel.json
+Zettel 2 angelegt.
+Zettel z2 liegt in /tmp/heim8/zettel.json
+Zettel 3 angelegt.
+Zettel z3 liegt in /tmp/heim8/zettel.json
+
+## Text, Position, Groesse, Farbe, anheften (lucavis_core)
+gespeichert: /tmp/heim8/zettel.json
+
+## nach Neustart neu geladen
+Zettel: 3
+  1. z1: Einkauf: Milch, Brot Rueckruf Meier — Rosa, 640,90 300x260 angeheftet
+  2. z2: (leer) — Gelb, 146,146 260x200
+  3. z3: (leer) — Gelb, 172,172 260x200
+
+## Tastenkuerzel
+('/commands/custom/<Primary><Alt>1', 'lucavis-zettel --zeigen z1')
+('/commands/custom/<Primary><Alt>2', 'lucavis-zettel --zeigen z2')
+
+## Autostart an
+Notizzettel starten beim Anmelden.
+[Desktop Entry]
+Type=Application
+Name=Notizzettel
+Comment=Kleine Zettel auf dem Bildschirm. Nur lokal.
+Exec=lucavis-zettel --autostart
+Icon=lucavis-zettel
+Terminal=false
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Nur fuer den Bildtest (Runde 26): X auf den fbdev-Treiber stellen.
+#
+# Der Boot-Test startet die Testkopie mit "nomodeset video=vesafb" und
+# "lucavis.fbdev=1" in der Kernel-Zeile. Dann bindet der Kernel vesafb oder
+# efifb an, und X zeichnet mit dem fbdev-Treiber in denselben Speicher, den
+# QEMU abgreift. Ohne den Schalter bleibt alles, wie es ist: das echte ISO
+# benutzt weiter den DRM-Treiber.
+#
+# live-config ruft jedes Programm in /lib/live/config der Reihe nach auf.
+set -u
+
+if ! grep -q 'lucavis\.fbdev=1' /proc/cmdline 2>/dev/null; then
+    exit 0
+fi
+
+mkdir -p /etc/X11/xorg.conf.d 2>/dev/null || true
+cat >/etc/X11/xorg.conf.d/50-lucavis-fbdev.conf <<'CONF'
+# Vom Lucavis-Bildtest erzeugt (Runde 26). Nur mit lucavis.fbdev=1.
+Section "Device"
+    Identifier "Lucavis fbdev"
+    Driver "fbdev"
+    Option "fbdev" "/dev/fb0"
+EndSection
+
+Section "Screen"
+    Identifier "Lucavis Screen"
+    Device "Lucavis fbdev"
+    DefaultDepth 24
+EndSection
+CONF
+
+if command -v logger >/dev/null 2>&1; then
+    logger -t lucavis-fbdev "LUCAVIS-FBDEV xorg.conf fuer fbdev geschrieben"
+fi
+exit 0

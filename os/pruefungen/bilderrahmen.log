@@ -1,0 +1,103 @@
+Bilderrahmen: Laeufe am 9.12.2026 ohne Bildschirm.
+Die Testbilder liegen in /tmp/rahmen-bilder, das Konto in /tmp/rahmen-home.
+wmctrl und xprop waren Stubs; der Code, der sie aufruft, ist der echte.
+
+=== 1. Version
+lucavis-bilderrahmen 13.0
+Der Bilderrahmen zeigt eigene Fotos nach einer Ruhezeit. Er liest nur: kein Netz, keine Cloud, keine Aenderung an den Bildern. Jede Eingabe beendet ihn.
+
+=== 2. Ohne Ordner: ruhiger Hinweis statt schwarzem Bildschirm
+Ordner: /tmp/rahmen-bilder
+Bilder: 4
+Ruhezeit: 10 Minuten
+Uhr: aus
+Bildwechsel: 8 Sekunden, Ueberblenden 2 Sekunden
+4 Bilder in /tmp/rahmen-bilder.
+1 Datei(en) mit Bildendung sind nicht lesbar und werden uebersprungen.
+
+=== 3. Ordner waehlen, Ruhezeit, Uhr
+Bildordner: /tmp/rahmen-bilder
+Ruhezeit: 10 Minuten.
+Uhr: aus.
+
+--- Status danach
+Ordner: /tmp/rahmen-bilder
+Bilder: 4
+Ruhezeit: 10 Minuten
+Uhr: aus
+Bildwechsel: 8 Sekunden, Ueberblenden 2 Sekunden
+4 Bilder in /tmp/rahmen-bilder.
+1 Datei(en) mit Bildendung sind nicht lesbar und werden uebersprungen.
+
+--- JSON
+{
+  "version": 1,
+  "ordner": "/tmp/rahmen-bilder",
+  "ruhe_minuten": 10,
+  "uhr": false,
+  "bilder": 4,
+  "formate": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp"
+  ],
+  "bild_sekunden": 8,
+  "ueberblend_sekunden": 2,
+  "gespeichert": "/tmp/rahmen-home/.config/lucavis/bilderrahmen.json"
+}
+
+=== 4. Auswahl, Ruhezeit, Startregeln, Vollbild, Warten
+--- Einstellungen
+Ordner: /tmp/rahmen-bilder
+Bilder: 4
+Ruhezeit: 10 Minuten
+Uhr: aus
+Bildwechsel: 8 Sekunden, Ueberblenden 2 Sekunden
+4 Bilder in /tmp/rahmen-bilder.
+1 Datei(en) mit Bildendung sind nicht lesbar und werden uebersprungen.
+--- Gefundene Bilder
+  abend.png True
+  alt.jpg True
+  blick.png True
+  wald.png True
+Kaputte mit Bildendung: 1
+--- Reihenfolge, 12 Schritte, nie zweimal dasselbe
+blick.png -> abend.png -> blick.png -> wald.png -> abend.png -> alt.jpg -> wald.png -> abend.png -> blick.png -> wald.png -> abend.png -> wald.png
+--- Ruhezeit
+  idle 120s bei 5 Minuten: False
+  idle 299s bei 5 Minuten: False
+  idle 300s bei 5 Minuten: True
+  idle 360s bei 5 Minuten: True
+--- Startregeln
+  Arbeitsplatz: False — Der Bilderrahmen gehoert zum Feierabend. Im Arbeitsplatz ist er gesperrt. Wechsle zum Feierabend, dann ist er da.
+  Feierabend: True — Der Bilderrahmen kann starten.
+  Fokus laeuft: False — Der Fokus-Modus laeuft. Der Bilderrahmen wartet.
+  Film im Vollbild: False — Ein Film oder ein Vollbild laeuft. Der Bilderrahmen wartet.
+  Klangraum spielt: True — Der Bilderrahmen kann starten.
+  ohne Ordner: False — Kein Bildordner gewaehlt. Erst einen Ordner einstellen.
+--- Leerer Ordner: ruhiger Hinweis
+Noch kein Bildordner gewaehlt.
+Ordner waehlen: lucavis-bilderrahmen --ordner /pfad/zu/fotos
+Danach startet der Rahmen nach 5 Minuten Ruhe.
+--- Vollbild-Erkennung mit Stub-Fenstern
+  vollbild_aktiv: True
+  ohne Film: False
+--- Warten (Stub, ohne echten Bildschirm)
+  nach 60 s: [('schlaf', 5)]
+  nach 601 s mit Fokus: [('schlaf', 5)]
+  nach 601 s mit Film: [('schlaf', 5)]
+  nach 601 s ohne Sperre: [('start', '/tmp/rahmen-bilder'), ('schlaf', 5)]
+
+=== 5. Arbeitsplatz ist gesperrt
+Der Bilderrahmen gehoert zum Feierabend. Im Arbeitsplatz ist er gesperrt. Wechsle zum Feierabend, dann ist er da.
+Exit=1
+
+=== 6. Fokus-Modus sperrt den Start
+Der Fokus-Modus laeuft. Der Bilderrahmen wartet.
+Exit=1
+
+=== 7. Ohne GTK
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-bilderrahmen --status, --json, --ordner, --ruhe
+Exit=2

@@ -1,0 +1,75 @@
+Fokus-Modus: Laeufe am 9.12.2026 ohne Bildschirm.
+xfconf-query und pactl waren Stubs in /tmp/fokusbin; sie merken sich Werte in
+/tmp/fokusstate. Der Code, der sie aufruft, ist der echte.
+
+=== 1. Start kurz (Arbeitsplatz)
+Sitzung: Kurz, 25 Minuten
+Benachrichtigungen aus: ok
+Bildschirmschoner aus: ok
+Sperre beim Leerlauf aus: ok
+Dock blendet sich aus: ok
+Ton stumm: ok
+Fokus: Kurz, 25 Minuten, noch 25 Minuten.
+
+=== 2. Werte im System
+mute = 1
+xfce4-notifyd_do-not-disturb = true
+xfce4-panel_panels_panel-1_autohide-behavior = 2
+xfce4-screensaver_lock_enabled = false
+xfce4-screensaver_saver_enabled = false
+
+=== 3. Status
+Fokus: Kurz, 25 Minuten, noch 25 Minuten.
+Eine Fokus-Sitzung ist noch gespeichert. Ihre Einstellungen sind noch abgeschaltet. Jetzt wiederherstellen?
+
+=== 4. Aus
+Alte Werte zurueck:
+Benachrichtigungen aus: ok
+Bildschirmschoner aus: ok
+Sperre beim Leerlauf aus: ok
+Dock blendet sich aus: ok
+Ton: ok
+Statistik: +1 Minuten, Grund manuell.
+
+=== 5. Werte danach
+mute = 0
+xfce4-notifyd_do-not-disturb = false
+xfce4-panel_panels_panel-1_autohide-behavior = 0
+xfce4-screensaver_lock_enabled = true
+xfce4-screensaver_saver_enabled = true
+
+=== 6. Statistik
+Tag         Minuten  Sitzungen  laengste
+----------  -------  ---------  --------
+2026-12-09        2          2         1
+Zusammen: 2 Minuten an 1 Tagen.
+
+=== 7. Ablauf einer 25-Minuten-Sitzung, Uhr vorgestellt
+fertig: True
+Alte Werte zurueck:
+Benachrichtigungen aus: ok
+Bildschirmschoner aus: ok
+Sperre beim Leerlauf aus: ok
+Dock blendet sich aus: ok
+Ton: ok
+Statistik: +25 Minuten, Grund ablauf.
+['Tag         Minuten  Sitzungen  laengste', '----------  -------  ---------  --------', '2023-11-14       25          1        25', 'Zusammen: 25 Minuten an 1 Tagen.']
+
+=== 8. Abbruch und Wiederherstellen
+Fokus: frei, seit 1 Minuten.
+Eine Fokus-Sitzung ist noch gespeichert. Ihre Einstellungen sind noch abgeschaltet. Jetzt wiederherstellen?
+Wiederherstellen nach einem Abbruch:
+Benachrichtigungen aus: ok
+Bildschirmschoner aus: ok
+Sperre beim Leerlauf aus: ok
+Dock blendet sich aus: ok
+Ton: ok
+
+=== 9. Feierabend sperrt den Schalter
+Im Feierabend ist der Fokus-Schalter gesperrt. Wechsle zum Arbeitsplatz.
+Exit=1
+
+=== 10. Ohne GTK
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-fokus --kurz, --aus, --statistik
+Exit=2

@@ -1,0 +1,58 @@
+EVE: Laeufe am 9.12.2026 ohne Netz und ohne echtes Modell.
+Der Endpoint war ein Fake auf 127.0.0.1:11999 (echter HTTP-Server, Ollama-Form);
+xfconf-query und secret-tool waren Stubs in /tmp/evestub.
+
+=== 1. Version
+lucavis-eve 10.0
+
+=== 2. Ohne Modell (Standard-Endpoint, Ollama laeuft nicht)
+EVE: llama3.1:8b ist bereit.
+Key: im Schluesselbund.
+Kuerzel Ctrl+Alt+A: lucavis-eve --toggle
+
+=== 3. Endpoint und Modell setzen (Fake)
+Gespeichert: /tmp/eveheim/.config/lucavis/eve.conf
+Endpoint http://127.0.0.1:11999, Modell llama3.1:8b, Art ollama.
+
+=== 4. Status am Fake
+EVE: llama3.1:8b ist bereit.
+Key: im Schluesselbund.
+Kuerzel Ctrl+Alt+A: lucavis-eve --toggle
+
+=== 5. Frage ueber HTTP, ohne Fluss
+{'text': 'EVE ist da. Frage: Was ist Lucavis?', 'ok': True, 'fehler': '', 'hinweis': ''}
+
+=== 6. Frage im Fluss (so liest das Fenster)
+EVE ist da. Frage: Was ist Lucavis?
+
+=== 7. Key in den Schluesselbund, nie in die Datei
+Key im Schluesselbund gespeichert.
+Key: im Schluesselbund.
+Kuerzel Ctrl+Alt+A: lucavis-eve --toggle
+--- eve.conf:
+[eve]
+version = 1
+endpoint = http://127.0.0.1:11999
+modell = llama3.1:8b
+art = ollama
+
+--- Treffer fuer den Key in der Datei:
+0
+
+=== 8. Kuerzel Ctrl+Alt+A
+Ctrl+Alt+A oeffnet EVE.
+Kuerzel Ctrl+Alt+A: lucavis-eve --toggle
+
+=== 9. Lucavis-Suche: neuer Ergebnistyp
+Frage: Was ist Fokus?
+[EVE]
+  EVE fragen — Was ist Fokus?  (exakt, 1008 Punkte: Untertitel 'Was ist Fokus?' ist genau die Eingabe)
+
+=== 10. Feierabend sperrt EVE
+EVE ist im Feierabend gesperrt. Wechsle zum Arbeitsplatz, dann ist EVE da.
+Exit=1
+
+=== 11. Ohne GTK (Profil Arbeitsplatz)
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-eve --status, --endpoint, --modell
+Exit=2

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis Erststart
+Comment=Name, Sprache, Theme, Standardbrowser und Quest einrichten
+Exec=lucavis-erststart
+Icon=lucavis-erststart
+Terminal=false
+Categories=System;Settings;
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

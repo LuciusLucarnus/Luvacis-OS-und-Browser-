@@ -1,0 +1,20 @@
+# Bauergebnisse: ISOs, Squashfs, entpackte Baeume, Pycache
+build/
+build-trockenlauf/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Grosse Binaerdateien und Pakete
+*.iso
+*.deb
+*.AppImage
+*.squashfs
+*.img
+*.ppm
+*.tar.gz
+
+# Boot-Beweise aus dem Lauf
+boot/

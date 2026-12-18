@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Wiederherstellen</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <rect x="16" y="22" width="22" height="22" rx="2" fill="none" stroke="#93A2B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25" y="16" width="22" height="22" rx="2" fill="#1C2535" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Energie</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <path d="M22 18 C15 24 14 35 20 42 C26 48 38 48 44 42 C50 35 49 24 42 18" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32" y1="12" x2="32" y2="32" stroke="#E63E4A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

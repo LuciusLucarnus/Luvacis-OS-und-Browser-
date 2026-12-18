@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=EVE
+Comment=Dein Assistent auf diesem Rechner. Ollama oder eigener Endpoint. Ohne Konto.
+Comment[en]=Your assistant on this machine. Ollama or your own endpoint. No account.
+Exec=lucavis-eve
+Icon=lucavis-eve
+Terminal=false
+Categories=Utility;Office;GTK;
+Keywords=EVE;Assistent;KI;Chat;Assistant;AI;
+StartupNotify=true
+StartupWMClass=lucavis-eve
+Hidden=false

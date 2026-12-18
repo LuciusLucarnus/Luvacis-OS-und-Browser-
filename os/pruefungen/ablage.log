@@ -1,0 +1,130 @@
+Ablage: Laeufe am 9.12.2026 ohne GTK und ohne echtes XFCE.
+Die Dateien liegen in /tmp/ablage-dateien, das Konto in /tmp/ablage-home.
+xfconf-query, xdg-open und thunar sind Stubs; der Code ist der echte.
+Profil fuer alle Schritte: Arbeitsplatz (LUCAVIS_PROFIL=/tmp/ablage-home/arbeit.json).
+
+=== 1. Version
+lucavis-ablage 12.0
+Die Ablage ist ein kurzer Zwischenstop fuer Dateien und Text. Sie liegt nur im Fenster: nach dem Abmelden ist sie leer.
+
+=== 2. Ohne Fenster ist die Ablage leer
+Die Ablage ist leer.
+Die Ablage wird nicht gespeichert. Nach dem Abmelden ist sie leer.
+
+--- JSON
+{
+  "version": 1,
+  "anzahl": 0,
+  "max": 20,
+  "groesse_grenze": 104857600,
+  "gespeichert": false,
+  "hinweis": "Die Ablage wird nicht gespeichert. Nach dem Abmelden ist sie leer.",
+  "eintraege": []
+}
+
+=== 3. Aufnehmen, Doppelte, fehlende Quelle, Grenze, Verweis
+Meldungen: Termin am Freitag: Abgabe bis 16 Uhr.: in der Ablage.
+Meldungen: notiz.txt: in der Ablage.
+Meldungen: bild.png: in der Ablage.
+Doppelt: Termin am Freitag: Abgabe bis 16 Uhr.: schon in der Ablage.
+Fehlt: weg.txt: Quelle fehlt.
+--- Drei Eintraege plus fehlende Quelle
+1. Termin am Freitag: Abgabe bis 16 Uhr. — Text, 37 B
+2. notiz.txt — Datei, 33 B
+3. bild.png — Bild, 21 B
+4. weg.txt — Datei, 0 B (Quelle fehlt)
+--- Vorschau des Textes
+Termin am Freitag: Abgabe bis 16 Uhr.
+Text · 37 B
+Termin am Freitag: Abgabe bis 16 Uhr.
+--- Vorschau der fehlenden Datei
+weg.txt
+Datei · 0 B
+Quelle fehlt: /tmp/ablage-dateien/weg.txt
+Der Eintrag bleibt stehen, bis du ihn entfernst.
+--- Vorschau des Bildes
+bild.png
+Bild · 21 B
+/tmp/ablage-dateien/bild.png
+--- Grenze: 20 Eintraege, Meldung: Ablage voll: hoechstens 20 Eintraege.
+--- Grosse Datei: art=verweis gross=True groesse=101,0 MB
+    Text im Eintrag: ''
+    gross.iso: nur als Verweis gemerkt (ueber 100 MB).
+--- Vorschau
+gross.iso
+Verweis · 101,0 MB
+Nur ein Verweis: die Datei ist ueber 100 MB gross.
+/tmp/ablage-dateien/gross.iso
+--- Entfernen: Eintrag entfernt. Die Datei bleibt, wo sie ist. (jetzt 3)
+--- Leeren: Ablage geleert: 3 Eintraege weg.
+--- EVE: ok=True 4 Eintraege an EVE uebergeben.
+    Start: ['lucavis-eve', '--toggle']
+    Anfrage (230 Zeichen):
+      Was steht hier?
+      
+      Kontext aus der Ablage:
+      Zwischenablage:
+      Termin am Freitag: Abgabe bis 16 Uhr.
+      
+      Datei 1 (/tmp/ablage-dateien/notiz.txt):
+      Zeile eins
+    Grenze von EVE: 8000 Zeichen
+
+=== 4. Oeffnen und im Dateimanager zeigen (Stubs)
+notiz.txt: geoeffnet.
+notiz.txt: in /tmp/ablage-dateien gezeigt.
+Kopieren: /tmp/ablage-dateien/notiz.txt
+--- aktionen.log:
+xdg-open /tmp/ablage-dateien/notiz.txt
+thunar /tmp/ablage-dateien
+
+=== 5. Tastenkuerzel setzen
+Ctrl+Alt+D oeffnet die Ablage.
+--- xfconf.log:
+-c xfce4-keyboard-shortcuts -p /commands/custom/<Primary><Alt>d -s lucavis-ablage
+
+=== 6. Mit offenem Fenster: Sperre, Spiegel und Auftraege
+Fenster offen, Sperre gehalten.
+--- --liste aus einem zweiten Prozess
+1. Hallo EVE — Text, 9 B
+2. notiz.txt — Datei, 33 B
+--- --json
+{
+  "version": 1,
+  "anzahl": 2,
+  "max": 20,
+  "groesse_grenze": 104857600,
+  "gespeichert": false,
+  "hinweis": "Die Ablage wird nicht gespeichert. Nach dem Abmelden ist sie leer.",
+  "eintraege": [
+--- --hinzufuegen an das offene Fenster
+1 Eintrag/Eintraege an die offene Ablage gegeben.
+--- --eve
+An EVE uebergeben. Die Frage kommt im EVE-Fenster an.
+    Auftragsdatei:
+    {"befehl": "eve", "frage": "Was ist das?"}
+    
+--- --leeren
+Ablage geleert.
+    Auftragsdatei:
+    {"befehl": "leeren"}
+    
+--- Nach dem Schliessen: Sperre frei, Spiegel wird nicht mehr gezeigt
+fenster_laeuft: False
+Spiegel-Eintraege auf der Platte: 2
+Die Ablage ist leer.
+Die Ablage wird nicht gespeichert. Nach dem Abmelden ist sie leer.
+
+=== 7. Feierabend: Exit 1
+Die Ablage gehoert zum Arbeitsplatz. Im Feierabend ist sie gesperrt. Wechsle zum Arbeitsplatz, dann ist sie da.
+Exit=1
+
+=== 8. Ohne GTK
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-ablage --liste, --json, --version
+Exit=2
+
+Hinweis zum letzten Schritt: nach einem harten Ende bleibt die Spiegel-Datei
+auf der Platte liegen. Sie zaehlt nicht: ohne die Sperre des Fensters zeigt
+--liste nichts, und beim naechsten Start wird sie nicht gelesen. Das ist der
+Unterschied zwischen "nicht gespeichert" und "keine Datei".

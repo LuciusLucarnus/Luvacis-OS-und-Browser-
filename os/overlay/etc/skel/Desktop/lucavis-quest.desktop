@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Quest
+Comment=Quest als Web-App. Anmeldung in Quest ist noetig.
+Exec=lucavis-quest
+Icon=lucavis-quest
+Terminal=false
+Categories=Network;Utility;
+X-Lucavis-WebApp=true

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Notizzettel
+Name[en]=Sticky notes
+Comment=Kleine Zettel auf dem Bildschirm: anlegen, tippen, anheften. Nur lokal.
+Comment[en]=Small notes on the screen: create, type, pin. Local only.
+Exec=lucavis-zettel
+Icon=lucavis-zettel
+Terminal=false
+Categories=Utility;GTK;
+Keywords=Zettel;Notiz;Notizzettel;Notes;Haftnotiz;
+StartupNotify=true
+StartupWMClass=lucavis-zettel
+Hidden=false

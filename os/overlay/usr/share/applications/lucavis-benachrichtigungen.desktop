@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Benachrichtigungen
+Comment=Benachrichtigungen still schalten oder wieder erlauben
+Exec=lucavis-systembereich benachrichtigungen
+Icon=lucavis-benachrichtigungen
+Terminal=false
+Categories=System;Utility;
+Keywords=Benachrichtigungen;Mitteilungen;Still;Ruhe;
+StartupNotify=false
+NoDisplay=true
+Hidden=false

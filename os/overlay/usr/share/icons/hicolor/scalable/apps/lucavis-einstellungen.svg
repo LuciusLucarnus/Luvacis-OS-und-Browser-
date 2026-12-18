@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Lucavis-Einstellungen</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <circle cx="32" cy="32" r="13" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32" y1="17" x2="32" y2="12" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="32" y1="47" x2="32" y2="52" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="17" y1="32" x2="12" y2="32" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="47" y1="32" x2="52" y2="32" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42.6" y1="42.6" x2="46.1" y2="46.1" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="42.6" y1="21.4" x2="46.1" y2="17.9" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="21.4" y1="42.6" x2="17.9" y2="46.1" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="21.4" y1="21.4" x2="17.9" y2="17.9" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.5" fill="#E63E4A"/>
+</svg>

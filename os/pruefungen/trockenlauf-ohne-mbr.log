@@ -1,0 +1,90 @@
+==> TROCKENLAUF: kleiner Testbaum statt Debian-ISO. Kein Download, kein root.
+==> Arbeitsordner: /tmp/lucavis-ohne-mbr
+==> Erlaubte offene Dateien: 4096
+==> Lade das Debian-Paket isolinux fuer isohdpfx.bin ...
+curl: (7) Failed to connect to 127.0.0.1 port 9 after 0 ms: Couldn't connect to server
+==> WARNUNG: Download von isolinux ist gescheitert: http://127.0.0.1:9/kein.deb
+==> Das BIOS-ISO baut ohne Hybrid (CD/DVD statt USB).
+==> Baue den kleinen Testbaum in /tmp/lucavis-ohne-mbr/iso und /tmp/lucavis-ohne-mbr/rootfs ...
+==> Testbaum steht: 9 Platzhalter im ISO-Baum.
+==> Basis-Image hat Python, python3-gi, GTK-3-Typelib, Anmeldebildschirm und Panel.
+==> Kopiere das Overlay nach /tmp/lucavis-ohne-mbr/rootfs ...
+==> Overlay ist drin.
+==> Ohne Quest-Paket: im Startmenue steht die Web-App.
+==> Kein Quest-Paket vorhanden. Quest laeuft als Web-App.
+==> Setze das Plymouth-Theme im Baum als Standard ...
+==> Theme steht in /etc/plymouth/plymouthd.conf und als default.plymouth.
+==> Ohne root: Initramfs wird nicht neu gebaut. Das Theme greift erst nach einem Neubau.
+==> Spaeter im gebauten System einmal: sudo plymouth-set-default-theme -R lucavis
+==> Boot-Menue heisst Lucavis.
+==> Baue das neue Squashfs (xz) ...
+
+[===============================================================|] 150/150 100%
+==> Rohdaten geloescht (LUCAVIS_KEEP_ROOTFS=1 behaelt sie).
+==> Squashfs fertig.
+==> WARNUNG: isohdpfx.bin fehlt (Debian-Paket isolinux).
+==> Das BIOS-ISO bootet von CD/DVD, nicht per USB-Stick. Weiter ohne Hybrid.
+==> Baue das BIOS-ISO ...
+xorriso (BIOS-ISO):
+  xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+  
+  Drive current: -outdev 'stdio:/tmp/lucavis-ohne-mbr/lucavisos-1.0-bios.iso'
+  Media current: stdio file, overwriteable
+  Media status : is blank
+  Media summary: 0 sessions, 0 data blocks, 0 data, 9850m free
+  Added to ISO image: directory '/'='/tmp/lucavis-ohne-mbr/iso'
+  xorriso : UPDATE :      19 files added in 1 seconds
+  xorriso : UPDATE :      19 files added in 1 seconds
+  ISO image produced: 1278 sectors
+  Written to medium : 1278 sectors at LBA 0
+  Writing to 'stdio:/tmp/lucavis-ohne-mbr/lucavisos-1.0-bios.iso' completed successfully.
+  
+==> Baue das UEFI-ISO ...
+xorriso (UEFI-ISO):
+  xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+  
+  Drive current: -outdev 'stdio:/tmp/lucavis-ohne-mbr/lucavisos-1.0-uefi.iso'
+  Media current: stdio file, overwriteable
+  Media status : is blank
+  Media summary: 0 sessions, 0 data blocks, 0 data, 9847m free
+  Added to ISO image: directory '/'='/tmp/lucavis-ohne-mbr/iso'
+  xorriso : UPDATE :      19 files added in 1 seconds
+  xorriso : UPDATE :      19 files added in 1 seconds
+  ISO image produced: 1278 sectors
+  Written to medium : 1278 sectors at LBA 0
+  Writing to 'stdio:/tmp/lucavis-ohne-mbr/lucavisos-1.0-uefi.iso' completed successfully.
+  
+
+Lucavis-ISO 1.0 ist fertig.
+
+/tmp/lucavis-ohne-mbr/lucavisos-1.0-bios.iso
+  Groesse: 2.5M
+  SHA-256: c457a61c4234912eb31bae02f0ff7a3ccde875e7630545e73324a047e27b1be1
+
+/tmp/lucavis-ohne-mbr/lucavisos-1.0-uefi.iso
+  Groesse: 2.5M
+  SHA-256: a6a4ade1df4ccf4cf41d4fbde8249a45985f4e4001c80c1843d7baa43b3ce495
+
+Pruefsummen: /tmp/lucavis-ohne-mbr/SHA256SUMS
+Rohbau (Boot-Menue, initrd): /tmp/lucavis-ohne-mbr/iso
+==> Ergebnis des Trockenlaufs
+  Squashfs: 102400 Bytes (/tmp/lucavis-ohne-mbr/iso/live/filesystem.squashfs)
+  Overlay im Squashfs: 57 Dateien unter usr/local/lib/lucavis
+    squashfs-root/usr/local/bin/lucavis-medien-ecke
+    squashfs-root/usr/local/bin/lucavis-profil
+    squashfs-root/usr/local/bin/lucavis-pruefbericht
+  Boot-Menue: Lucavis steht in isolinux.cfg und grub.cfg
+  lucavisos-1.0-bios.iso: 2617344 Bytes
+  lucavisos-1.0-uefi.iso: 2617344 Bytes
+  El-Torito (BIOS-ISO):
+    El Torito catalog  : 42  1
+    El Torito cat path : /isolinux/boot.cat
+    El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+    El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          43
+    El Torito boot img :   1  BIOS  y   none  0x0000  0x00      4          43
+    El Torito img path :   1  /isolinux/isolinux.bin
+    El Torito img opts :   1  boot-info-table
+  System area (BIOS-ISO):
+  file sagt (BIOS-ISO): ISO 9660 CD-ROM filesystem data 'LUCAVIS10' (bootable)
+  file sagt (UEFI-ISO): ISO 9660 CD-ROM filesystem data 'LUCAVISUEFI' (bootable)
+==> Trockenlauf ist durch.

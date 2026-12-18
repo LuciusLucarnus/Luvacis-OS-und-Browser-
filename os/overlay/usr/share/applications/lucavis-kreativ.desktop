@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Kreativ
+Comment=ArtCraft: Malen, Zeichnen, Film, Ton und Gestalten. Laeuft auch im Feierabend.
+Comment[en]=ArtCraft: paint, draw, film, sound and design. Works in Feierabend too.
+Exec=lucavis-kreativ
+Icon=lucavis-kreativ
+Terminal=false
+Categories=Graphics;AudioVideo;Utility;GTK;
+Keywords=Kreativ;ArtCraft;PhotoCraft;VectorCraft;FilmCraft;Zeichnen;Bildbearbeitung;
+StartupNotify=true
+StartupWMClass=lucavis-kreativ
+Hidden=false

@@ -1,0 +1,52 @@
+Lucavis: Browser-Tausch mit Testpaket
+Datum: 09.12.2026 03:42
+Arbeitsordner: os/build-trockenlauf/browser-test
+
+==> 1) Testpaket bauen
+==> Testpaket mit dpkg-deb gebaut.
+  [ok] Testpaket: Lucavis-0.0.1-test-amd64.deb, 938 Bytes, SHA-256 c284ecfbea6d92c5…
+     Paket: lucavis-browser
+     ./
+     ./usr/
+     ./usr/bin/
+     ./usr/bin/lucavis-browser
+     ./usr/share/
+     ./usr/share/applications/
+     ./usr/share/applications/lucavis-browser.desktop
+==> 2) Alter Stand und Ersatz-Wurzelverzeichnis
+  [ok] Alter Stand angelegt (ALTE-DATEI in Menueeintrag und Programm).
+==> 3) Wechsel gegen das Ersatz-Wurzelverzeichnis
+==> Paket: os/build-trockenlauf/browser-test/deb/Lucavis-0.0.1-test-amd64.deb
+==> Alte Datei entfernt: /usr/share/applications/lucavis-browser.desktop
+==> Alte Datei entfernt: /usr/bin/lucavis-browser
+==> Entpacke das Paket nach os/build-trockenlauf/browser-test/root (dpkg-deb -x, kein root) ...
+==> Menueeintrag: /usr/share/applications/lucavis-browser.desktop
+==> Standard fuer x-scheme-handler/http gesetzt (mimeapps.list, xdg-mime fehlt).
+==> Standard fuer x-scheme-handler/https gesetzt (mimeapps.list, xdg-mime fehlt).
+==> Standard fuer text/html gesetzt (mimeapps.list, xdg-mime fehlt).
+
+Kontrolle im Ersatz-Wurzelverzeichnis:
+  Datei lucavis-browser.desktop: da
+  Programm /usr/bin/lucavis-browser: ausfuehrbar
+  x-scheme-handler/http    lucavis-browser.desktop
+  x-scheme-handler/https   lucavis-browser.desktop
+  text/html                lucavis-browser.desktop
+
+Fertig (Trockenlauf). Das echte System wurde nicht geaendert.
+==> 4) Kontrolle
+  [ok] Menueeintrag ist da und wurde ersetzt.
+  [ok] Genau eine Menue-Datei (keine Doppelung).
+  [ok] Programm ist da, ausfuehrbar und nimmt eine Adresse.
+  [ok] Standard fuer x-scheme-handler/http: lucavis-browser.desktop
+  [ok] Standard fuer x-scheme-handler/https: lucavis-browser.desktop
+  [ok] Standard fuer text/html: lucavis-browser.desktop
+==> 5) Abbruche
+==> Abbruch bei fehlendem Paket (Vorgabeordner leer)
+  [ok] Klare Meldung: kein Paket im Ordner.
+==> Abbruch bei fehlender Datei (--paket)
+  [ok] Klare Meldung: Paket fehlt.
+==> Abbruch bei falscher Groesse
+  [ok] Klare Meldung: falsche Groesse, Abbruch.
+  [ok] Nach den Abbruchen ist der gute Stand unveraendert.
+
+Alle Pruefungen sind gruen. Das echte System wurde nicht geaendert.

@@ -1,0 +1,82 @@
+Sitzung: Laeufe am 9.12.2026 ohne echtes XFCE.
+wmctrl und die Programme waren Stubs in /tmp/sitzbin; sie schreiben nach
+/tmp/sitzstate. Der Code, der sie aufruft, ist der echte.
+
+=== 1. Version
+lucavis-sitzung 11.0
+
+=== 2. Merken (3 Fenster, 1 Doppel, Panel und Unbekanntes fallen weg)
+3 Programm(e) fuer Arbeitsplatz gemerkt.
+  firefox-esr — Handoff
+  thunar — Dateien
+  lucavis-eve — EVE
+
+=== 3. Liste
+Arbeitsplatz: 3 Programm(e)
+  1. firefox-esr — Handoff
+  2. thunar — Dateien
+  3. lucavis-eve — EVE
+Gemerkt am 09.12.2026 09:03.
+
+=== 4. Wiederherstellen nach sauberem Merken
+3 Fenster wiederhergestellt.
+--- Startreihenfolge:
+firefox-esr
+thunar
+lucavis-eve
+
+=== 5. Noch einmal automatisch: nichts mehr offen
+Keine sauber gemerkte Sitzung. Nichts geoeffnet.
+--- Anzahl Starts danach:
+3
+
+=== 6. Absturz: offen ist false, das Menue bietet an
+offen: False
+Keine sauber gemerkte Sitzung. Nichts geoeffnet.
+--- Angebot im JSON:
+  "automatisch": false,
+  "angebot": "Letzte Sitzung wiederherstellen (nach einem Absturz)"
+--- Von Hand wiederherstellen:
+3 Fenster wiederhergestellt.
+
+=== 7. Profile getrennt
+3 Programm(e) fuer Feierabend gemerkt.
+  lucavis-klangraum — Klangraum
+  lucavis-eve — EVE
+  thunar — Dateien
+2 Fenster wiederhergestellt.
+  lucavis-eve: nicht im Profil Feierabend
+--- merkmale:
+2 Fenster wiederhergestellt.
+  lucavis-eve: nicht im Profil Feierabend
+
+=== 8. Grenze von zehn
+10 Programm(e) fuer Arbeitsplatz gemerkt.
+Grenze erreicht: hoechstens 10 Programme.
+  thunar — A
+  firefox-esr — B
+  xfce4-terminal — C
+  lucavis-eve — D
+  lucavis-tagesplan — E
+  lucavis-klangraum — F
+  lucavis-ruhe-ecke — G
+  lucavis-medien-ecke — H
+  lucavis-zettel — I
+  lucavis-fokus — J
+--- gespeichert:
+10
+
+=== 9. Grenze auf 3 setzen
+Grenze: hoechstens 3 Programme.
+3
+
+=== 10. Vergessen
+Gemerkte Sitzung geloescht.
+Arbeitsplatz: 0 Programm(e)
+Feierabend: 0 Programm(e)
+Noch keine Sitzung gemerkt.
+
+=== 11. Ohne GTK
+Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0).
+Ohne Bildschirm: lucavis-sitzung --liste, --merken, --wiederherstellen
+Exit=2

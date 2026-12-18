@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Bildschirmfoto
+Name[en]=Screenshot
+Comment=Ganzer Bildschirm mit Druck, aktives Fenster mit Alt+Druck. Ablage in ~/Bilder.
+Comment[en]=Whole screen with Print, active window with Alt+Print. Saved to ~/Pictures.
+Exec=lucavis-foto
+Icon=lucavis-foto
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=Foto;Bildschirmfoto;Screenshot;Druck;Aufnahme;
+StartupNotify=false
+Hidden=false

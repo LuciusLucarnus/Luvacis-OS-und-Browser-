@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Schliessen</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <line x1="20" y1="20" x2="44" y2="44" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+  <line x1="44" y1="20" x2="20" y2="44" stroke="#EEF1F5" stroke-width="5" stroke-linecap="round"/>
+</svg>

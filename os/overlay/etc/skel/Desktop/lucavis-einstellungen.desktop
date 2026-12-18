@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis-Einstellungen
+Comment=Theme, Standardbrowser, Quest und Version
+Exec=lucavis-einstellungen
+Icon=lucavis-einstellungen
+Terminal=false
+Categories=Settings;DesktopSettings;

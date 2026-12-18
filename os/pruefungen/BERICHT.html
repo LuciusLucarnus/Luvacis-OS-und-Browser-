@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucavis 1.0 – Pruefbericht</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 2.5rem 1.25rem 4rem; background: #12141a; color: #e7e5e0;
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .4rem; }
+h2 { font-size: 1.3rem; margin: 2.6rem 0 .8rem; padding-top: 1.2rem;
+  border-top: 1px solid #262b35; }
+h3 { font-size: 1.05rem; margin: 1.8rem 0 .3rem; color: #f0d9a8; }
+p, li { margin: .6rem 0; }
+a { color: #e3bb7c; text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+nav { margin: 1.4rem 0 2rem; padding: 1rem 1.2rem; background: #171a21;
+  border: 1px solid #262b35; border-radius: 8px; }
+nav p { margin: 0 0 .4rem; font-size: .85rem; letter-spacing: .08em;
+  text-transform: uppercase; color: #9aa0ac; }
+nav ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.4rem; }
+nav li { margin: .25rem 0; font-size: .95rem; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+.tabelle { overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .5rem;
+  border-bottom: 1px solid #262b35; }
+th { color: #b9beca; font-weight: 600; white-space: nowrap; }
+code { background: #1b1f27; padding: .1em .35em; border-radius: 4px;
+  font-size: .9em; overflow-wrap: anywhere; }
+pre { background: #1b1f27; padding: .9rem 1rem; border-radius: 8px;
+  overflow-x: auto; }
+pre code { background: none; padding: 0; }
+hr { border: 0; border-top: 1px solid #262b35; }
+@media (max-width: 600px) {
+  body { padding: 1.4rem .9rem 3rem; font-size: 16px; }
+  h1 { font-size: 1.45rem; }
+  nav ul { columns: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+<p style="color:#9aa0ac;font-size:.9rem;margin:0 0 .2rem">Lucavis 1.0 (Lucavis), Runde 28, 11.12.2026</p>
+<h1>Lucavis 1.0 (Lucavis) – Pruefbericht</h1>
+<nav aria-label="Inhalt">
+<p>Inhalt</p>
+<ul>
+<li><a href="#in-zwei-minuten">In zwei Minuten</a></li>
+<li><a href="#pruefungen">Pruefungen</a></li>
+<li><a href="#trockenlauf">Trockenlauf</a></li>
+<li><a href="#die-apps">Die Apps</a></li>
+<li><a href="#was-noch-nie-auf-echter-hardware-lief">Was noch nie auf echter Hardware lief</a></li>
+<li><a href="#so-entsteht-dieser-bericht">So entsteht dieser Bericht</a></li>
+</ul>
+</nav>
+<p>Stand: 11.12.2026, Runde 28, Build 2026-12-09. Eine Seite, erzeugt mit <code>bash os/scripts/bericht.sh</code> aus echten Laeufen.</p>
+<p><a href="BERICHT.html">Dieselbe Seite als HTML mit Inhaltsverzeichnis</a></p>
+<h2 id="in-zwei-minuten">In zwei Minuten</h2>
+<div class="tabelle"><table>
+<thead><tr><th>Punkt</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Lucavis</td><td>1.0 (Lucavis), Bau-Set Runde 28</td></tr>
+<tr><td>Tests</td><td>1584, alle gruen</td></tr>
+<tr><td>Trockenlauf</td><td>Squashfs 356352 Bytes, 76 Overlay-Dateien</td></tr>
+<tr><td>ISOs (Trockenlauf)</td><td>BIOS 3145728 Bytes, UEFI 2871296 Bytes</td></tr>
+<tr><td>Echtes ISO gebootet</td><td>nur mit Stub-QEMU geprueft, nicht echt</td></tr>
+</tbody></table></div>
+<h2 id="pruefungen">Pruefungen</h2>
+<p>Ein Lauf von <code>os/scripts/pruefen.sh</code>:</p>
+<div class="tabelle"><table>
+<thead><tr><th>Punkt</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Ergebnis</td><td>gruen</td></tr>
+<tr><td>Tests</td><td>1584</td></tr>
+<tr><td>Log</td><td><code>pruefungen/pruefen-bericht.log</code></td></tr>
+<tr><td>Werkzeuge</td><td>bash -n, shellcheck, py_compile, unittest, yamllint, actionlint</td></tr>
+</tbody></table></div>
+<p>Die Werkzeuge sind optional. Fehlt eines, steht das im Log; der Bericht erfindet dann keine Zahl dazu.</p>
+<h2 id="trockenlauf">Trockenlauf</h2>
+<p><code>bash os/scripts/build.sh --trockenlauf</code> baut ein kleines ISO ohne Debian-Basis. Es bootet nicht, es zeigt nur, dass der Bau durchlaeuft.</p>
+<div class="tabelle"><table>
+<thead><tr><th>Punkt</th><th>Wert</th></tr></thead>
+<tbody>
+<tr><td>Squashfs</td><td>356352 Bytes</td></tr>
+<tr><td>Overlay im Squashfs</td><td>76 Dateien</td></tr>
+<tr><td>BIOS-ISO</td><td>3145728 Bytes</td></tr>
+<tr><td>UEFI-ISO</td><td>2871296 Bytes</td></tr>
+<tr><td>SHA-256 BIOS</td><td><code>3eaccc3e5a179523f1e9ebe923a398d0d6a552d728d445ef1af44c46b4d3aec3</code></td></tr>
+<tr><td>SHA-256 UEFI</td><td><code>8d8558c13b7bf7abc9e8d8eaa2d4967d45df29b8376c4b9046c8d23e2564771f</code></td></tr>
+<tr><td>Pruefsummen</td><td>geprueft, alle Dateien stimmen</td></tr>
+<tr><td>Log</td><td><code>pruefungen/trockenlauf-lauf31.log</code></td></tr>
+</tbody></table></div>
+<h2 id="die-apps">Die Apps</h2>
+<p>Jede App nennt ihre Version, was sie kann und einen Befehl zum Selbstpruefen. Die Beschreibung stammt aus der <code>--help</code> der App selbst, die Version aus <code>model.py</code>.</p>
+<h3>Einstellungen</h3>
+<p>Version: 1.4 (model.py: APP_VERSION). Lucavis-Einstellungen: Theme, Browser, Quest, Version.</p>
+<p>Selbst pruefen: <code>lucavis-einstellungen --status</code></p>
+<h3>EVE</h3>
+<p>Version: 10.0 (model.py: EVE_VERSION). EVE, der Assistent von Lucavis. Standard: Ollama auf diesem Rechner.</p>
+<p>Selbst pruefen: <code>lucavis-eve --status</code></p>
+<h3>Suche</h3>
+<p>Version: 1.0 (model.py: SUCHE_VERSION). Lucavis-Suche: Programme, Einstellungen, Aufgaben, Dateien, Aktionen.</p>
+<p>Selbst pruefen: <code>lucavis-suche --text Fokus</code></p>
+<h3>Sitzung</h3>
+<p>Version: 11.0 (model.py: SITZUNG_VERSION). Offene Fenster merken und beim naechsten Anmelden wieder oeffnen.</p>
+<p>Selbst pruefen: <code>lucavis-sitzung --liste</code></p>
+<h3>Ablage</h3>
+<p>Version: 12.0 (model.py: ABLAGE_VERSION). Ablage: Dateien und Text kurz ablegen. Nur fuer die Sitzung.</p>
+<p>Selbst pruefen: <code>lucavis-ablage --liste</code></p>
+<h3>Bilderrahmen</h3>
+<p>Version: 13.0 (model.py: BILDERRAHMEN_VERSION). Bilderrahmen: eigene Fotos nach einer Ruhezeit. Nur lesen, ohne Netz.</p>
+<p>Selbst pruefen: <code>lucavis-bilderrahmen --status</code></p>
+<h3>Ruhe-Ecke</h3>
+<p>Version: 1.0 (model.py: RUHE_VERSION). Ruhe-Ecke: Timer, Umgebungsklaenge und Fokus. Ohne Netzwerk.</p>
+<p>Selbst pruefen: <code>lucavis-ruhe-ecke --status</code></p>
+<h3>Profil</h3>
+<p>Version: Teil von Lucavis 1.0. Lucavis-Profil wechseln: Arbeitsplatz oder Feierabend.</p>
+<p>Selbst pruefen: <code>lucavis-profil --status</code></p>
+<h3>Pruefbericht</h3>
+<p>Version: 1.0 (model.py: PRUEFBERICHT_VERSION). Prueft das laufende Lucavis und zeigt je Punkt gruen, gelb oder rot.</p>
+<p>Selbst pruefen: <code>lucavis-pruefbericht --text</code></p>
+<h3>Medien-Ecke</h3>
+<p>Version: 1.0 (model.py: MEDIEN_VERSION). Medien-Ecke: lokale Musik und Videos. Ohne Netzwerk, ohne Konto.</p>
+<p>Selbst pruefen: <code>lucavis-medien-ecke --text</code></p>
+<h3>Tagesplan</h3>
+<p>Version: 1.0 (model.py: TAGESPLAN_VERSION). Tagesplan: drei Prioritaeten und eine freie Liste. Nur lokal.</p>
+<p>Selbst pruefen: <code>lucavis-tagesplan --text</code></p>
+<h3>Aktualisierung</h3>
+<p>Version: 1.0 (model.py: AKTUALISIERUNG_VERSION). Lucavis-Aktualisierung: Quellen pruefen (ohne root) und nach Bestaetigung installieren (mit pkexec oder sudo).</p>
+<p>Selbst pruefen: <code>lucavis-aktualisieren --pruefen</code></p>
+<h3>Notizzettel</h3>
+<p>Version: 1.0 (model.py: ZETTEL_VERSION). Notizzettel: kleine Zettel auf dem Bildschirm. Nur lokal.</p>
+<p>Selbst pruefen: <code>lucavis-zettel --text</code></p>
+<h3>Fokus-Modus</h3>
+<p>Version: 1.0 (model.py: FOKUS_VERSION). Fokus-Modus: Stoerungen aus, Timer, Tagesstatistik. Ohne Netzwerk.</p>
+<p>Selbst pruefen: <code>lucavis-fokus --status</code></p>
+<h3>Klangraum</h3>
+<p>Version: 1.0 (model.py: KLANGRAUM_VERSION). Ruhige Klaenge, im Programm erzeugt. Ohne Netz, ohne Dateien.</p>
+<p>Selbst pruefen: <code>lucavis-klangraum --status</code></p>
+<h3>Zwischenablage</h3>
+<p>Version: 1.0 (model.py: ZWISCHENABLAGE_VERSION). Zwischenablage-Verlauf: die letzten 30 Kopien. Nur im Arbeitsplatz.</p>
+<p>Selbst pruefen: <code>lucavis-zwischenablage --status</code></p>
+<h3>Kreativ</h3>
+<p>Version: 1.0 (model.py: KREATIV_VERSION). Kreativ: ArtCraft Launcher, Katalog und Installation. Nur lokal.</p>
+<p>Selbst pruefen: <code>lucavis-kreativ --status</code></p>
+<h3>Quest</h3>
+<p>Version: Teil von Lucavis 1.0. Oeffnet Quest als Web-App. Quest braucht eine Anmeldung.</p>
+<p>Selbst pruefen: <code>lucavis-quest --print-command</code></p>
+<h3>Erststart</h3>
+<p>Version: Teil von Lucavis 1.0. Lucavis erststart: Name, Sprache, Theme, Standardbrowser und Quest.</p>
+<p>Selbst pruefen: <code>lucavis-erststart --status</code></p>
+<h3>EVE einrichten</h3>
+<p>Version: 1.0 (model.py: EVE_EINRICHTEN_VERSION). EVE einrichten: Ollama pruefen, Modell holen, Key setzen.</p>
+<p>Selbst pruefen: <code>lucavis-eve-einrichten --pruefen</code></p>
+<h2 id="was-noch-nie-auf-echter-hardware-lief">Was noch nie auf echter Hardware lief</h2>
+<p>Diese Liste ist aus den Logs in <code>pruefungen/</code> abgeleitet. Jede Zeile nennt ihre Quelle. Die Zeilen stehen woertlich im Log, deshalb enden manche mitten im Satz. Steht dort nichts, heisst das nicht, dass etwas geprueft wurde.</p>
+<ul><li>Ablage: Laeufe am 9.12.2026 ohne GTK und ohne echtes XFCE. (Beleg: <code>ablage.log:1</code>)</li><li>Lucavis: GTK 3 ist nicht verfuegbar (python3-gi, gir1.2-gtk-3.0). (Beleg: <code>ablage.log:123</code>)</li><li>wmctrl und xprop waren Stubs; der Code, der sie aufruft, ist der echte. (Beleg: <code>bilderrahmen.log:3</code>)</li><li>qemu-system-x86_64 war ein Stub in /tmp/bootstub: er schreibt ein Protokoll (Beleg: <code>boot-test.log:2</code>)</li><li>Bewertung sind echt. Ein echter QEMU-Boot lief hier nicht. (Beleg: <code>boot-test.log:4</code>)</li><li>xfconf-query und secret-tool waren Stubs in /tmp/evestub. (Beleg: <code>eve.log:3</code>)</li><li>xfconf-query und pactl waren Stubs in /tmp/fokusbin; sie merken sich Werte in (Beleg: <code>fokus.log:2</code>)</li><li>wmctrl und die Programme waren Stubs in /tmp/sitzbin; sie schreiben nach (Beleg: <code>sitzung.log:2</code>)</li></ul>
+<h2 id="so-entsteht-dieser-bericht">So entsteht dieser Bericht</h2>
+<pre><code>bash os/scripts/bericht.sh</code></pre>
+<p>Der Bericht liest nur: <code>model.py</code>, das Log des Pruefungslaufs, das Log des Trockenlaufs, <code>SHA256SUMS</code>, die <code>--help</code> der Apps und die Logs in <code>pruefungen/</code>. Er schreibt keine Zahl, die nicht in einer dieser Quellen steht. Ist der Pruefungslauf rot, schreibt er "Pruefungen rot" und endet mit Exit 1.</p>
+</main>
+</body>
+</html>

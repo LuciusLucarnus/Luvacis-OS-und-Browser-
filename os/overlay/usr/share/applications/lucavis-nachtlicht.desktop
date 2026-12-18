@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Nachtlicht
+Comment=Bildschirm abends waermer. Schalter, Farbtemperatur und Zeitfenster.
+Comment[en]=Warmer screen at night. Switch, colour temperature and time window.
+Exec=lucavis-nachtlicht --einstellen
+Icon=lucavis-nachtlicht
+Terminal=false
+Categories=Utility;Settings;
+Keywords=Nachtlicht;Abend;Waerme;Farbe;Augen;
+StartupNotify=true
+Hidden=false

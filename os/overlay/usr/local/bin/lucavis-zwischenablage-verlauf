@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Zeigt die letzten 20 kopierten Texte und setzt sie zurueck (Super+V)."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_ui.verlauf import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

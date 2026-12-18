@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fenster-Zurueck
+Comment=Merkt sich geschlossene Fenster fuer Super+Shift+T
+Exec=/usr/local/bin/lucavis-fenster-zurueck --beobachten
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

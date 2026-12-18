@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis Bild- und Fenstertest
+Comment=Prueft xwd gegen Framebuffer und die Fenster-Position fuer Fenster-Zurueck
+Exec=/usr/local/bin/lucavis-bild-und-fenster-test
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

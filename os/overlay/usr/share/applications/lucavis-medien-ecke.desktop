@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Medien-Ecke
+Name[en]=Media corner
+Comment=Musik und Videos von diesem Rechner. Wiedergabeliste, Zufall, Wiederholen. Ohne Netzwerk.
+Comment[en]=Music and videos from this computer. Playlist, shuffle, repeat. No network.
+Exec=lucavis-medien-ecke
+Icon=lucavis-medien-ecke
+Terminal=false
+Categories=AudioVideo;Audio;Video;Player;GTK;
+Keywords=Musik;Video;Player;Wiedergabe;Entspannung;
+StartupNotify=true
+StartupWMClass=lucavis-medien-ecke

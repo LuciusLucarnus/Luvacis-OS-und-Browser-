@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Klangraum
+Name[en]=Sound space
+Comment=Sechs ruhige Klaenge, im Programm erzeugt. Mit Mix und Einschlaf-Timer.
+Comment[en]=Six calm sounds made in the program. With mix and sleep timer.
+Exec=lucavis-klangraum
+Icon=lucavis-klangraum
+Terminal=false
+Categories=Audio;AudioVideo;GTK;
+Keywords=Klang;Geraeusch;Regen;Kamin;Timer;Sound;
+StartupNotify=true
+StartupWMClass=lucavis-klangraum
+Hidden=false

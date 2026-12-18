@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Aktualisieren</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <polyline points="46.8,34.6 45.9,37.7 44.4,40.5 42.3,42.9 39.7,44.9 36.8,46.2 33.7,46.9 30.5,46.9 27.3,46.3 24.4,44.9 21.8,43.0 19.7,40.6 18.2,37.8 17.2,34.7 17.0,31.5 17.5,28.3 18.6,25.3 20.3,22.6 22.5,20.4 25.2,18.6 28.2,17.5 31.4,17.0 34.6,17.2" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="42.5,18.6 35.5,12.3 33.7,22.2" fill="#E63E4A"/>
+</svg>

@@ -1,0 +1,11 @@
+#!/usr/bin/python3
+"""Startet den mitgelieferten ArtCraft Launcher."""
+
+import sys
+
+sys.path.insert(0, "/usr/local/lib/lucavis")
+
+from lucavis_cli.kreativ import launcher_main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(launcher_main(sys.argv[1:]))

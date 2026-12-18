@@ -1,0 +1,63 @@
+Beispiel-Logs durch boot-pruefen.sh, 9.12.2026.
+
+=== sauber.log
+== Boot-Pruefung ==
+Log: /tmp/beispiele/sauber.log (6 Zeilen)
+Variante: bios
+Dauer: 140 s von 300 s
+Kernel durchgelaufen: ja (Zeile 1)
+Anmeldebildschirm: ja (Zeile 6)
+Fehler im Log: keine
+Zeitgrenze: eingehalten
+Ergebnis: bestanden
+Exit=0
+
+=== panic.log
+== Boot-Pruefung ==
+Log: /tmp/beispiele/panic.log (3 Zeilen)
+Variante: uefi
+Dauer: 45 s von 300 s
+Kernel durchgelaufen: ja (Zeile 1)
+Anmeldebildschirm: nein
+Fehler im Log: 3:[    0.500000] Kernel panic - not syncing: VFS: Unable to mount root fs
+Zeitgrenze: eingehalten
+Ergebnis: gescheitert
+Exit=1
+
+=== haengt.log
+== Boot-Pruefung ==
+Log: /tmp/beispiele/haengt.log (3 Zeilen)
+Variante: bios
+Dauer: 300 s von 300 s
+Kernel durchgelaufen: ja (Zeile 1)
+Anmeldebildschirm: nein
+Fehler im Log: keine
+Zeitgrenze: eingehalten
+Ergebnis: gescheitert
+Exit=1
+
+=== failed.log
+== Boot-Pruefung ==
+Log: /tmp/beispiele/failed.log (3 Zeilen)
+Variante: uefi
+Dauer: 45 s von 300 s
+Kernel durchgelaufen: ja (Zeile 1)
+Anmeldebildschirm: nein
+Fehler im Log: 3:[FAILED] Failed to start Load Kernel Modules.
+Zeitgrenze: eingehalten
+Ergebnis: gescheitert
+Exit=1
+
+=== JSON fuer den sauberen Start
+{
+  "variante": "bios",
+  "log": "/tmp/beispiele/sauber.log",
+  "zeilen": 6,
+  "dauer": 140,
+  "grenze": 300,
+  "kernel": "ja (Zeile 1)",
+  "anmeldung": "ja (Zeile 6)",
+  "fehler": "keine",
+  "bestanden": true
+}
+Exit=0

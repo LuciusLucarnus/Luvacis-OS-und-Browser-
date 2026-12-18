@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lucavis Framebuffer-Marke
+Comment=Schreibt Groesse, Tiefe und einen Abzug von /dev/fb0 ins Journal
+# Nur fuer den Boot-Test: ohne Bild-Platte bleibt der Abzug im Heimatordner.
+Exec=/usr/local/bin/lucavis-framebuffer-marke
+Terminal=false
+NoDisplay=true
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

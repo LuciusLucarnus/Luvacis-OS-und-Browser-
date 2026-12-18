@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Ruhe-Ecke
+Comment=Timer, Umgebungsklaenge und Nicht stoeren
+Exec=lucavis-ruhe-ecke
+Icon=lucavis-ruhe-ecke
+Terminal=false
+Categories=Utility;

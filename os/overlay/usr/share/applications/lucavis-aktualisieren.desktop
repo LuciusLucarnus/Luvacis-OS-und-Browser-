@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lucavis-Aktualisierung
+Name[en]=Lucavis Update
+Comment=Aktualisierungen aus Debian und dem Quest-Repo pruefen und installieren.
+Comment[en]=Check and install updates from Debian and the Quest repo.
+Exec=lucavis-aktualisieren
+Icon=lucavis-aktualisieren
+Terminal=false
+Categories=System;Utility;GTK;
+Keywords=Aktualisierung;Update;Upgrade;Pakete;System;
+StartupNotify=true
+StartupWMClass=lucavis-aktualisieren
+Hidden=false

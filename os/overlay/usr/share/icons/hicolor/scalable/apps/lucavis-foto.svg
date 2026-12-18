@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Bildschirmfoto</title>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1C2535" stroke="#33425A" stroke-width="2"/>
+  <rect x="14" y="23" width="36" height="25" rx="5" fill="none" stroke="#EEF1F5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="35.5" r="7.5" fill="none" stroke="#EEF1F5" stroke-width="4"/>
+  <rect x="24" y="17" width="16" height="7" rx="2.5" fill="#EEF1F5"/>
+  <circle cx="43" cy="29" r="2.5" fill="#E63E4A"/>
+</svg>
